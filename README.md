@@ -13,6 +13,7 @@ guidance.
 | `examples/`           | Copyable HTML for every component and the page shell, and a starter deck.            |
 | `tokens/`             | The source of `vars.css` and `tailwind.css`, in DTCG format.                         |
 | `deck.css`            | The Marpit slide theme, 960x540. Load `tokens.css` on the page too.                  |
+| `deck-engine.mjs`     | The marp-cli engine that sizes cohort, bars, and line slides from their tables.      |
 | `deck-standalone.css` | `deck.css` with faces, tokens, and logo inlined, for marp-cli PDF export.            |
 | `prose.css`           | `.nt-prose` for rendered markdown, on screen and on paper.                           |
 | `print.css`           | `.print-doc`: Letter page box, paper density, and the first-page lockup.             |

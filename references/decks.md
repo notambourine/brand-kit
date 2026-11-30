@@ -21,12 +21,15 @@ theme:
 ```bash
 npx @marp-team/marp-cli@4.5.1 <slug>.md --pdf --html --allow-local-files \
   --theme-set node_modules/@notambourine/brand-kit/deck-standalone.css \
+  --engine node_modules/@notambourine/brand-kit/deck-engine.mjs \
   -o "NoTambourine · Client (Topic).pdf"
 ```
 
 - `deck-standalone.css` carries the faces, every token, and the lockup as data
   URIs, so the file renders with nothing beside it. It is built from `deck.css`;
   correct the source, never the build.
+- `deck-engine.mjs` sizes the `cohort`, `bars`, and `line` shapes from their
+  tables. Without it those slides render as plain tables.
 - Keep decks flat beside their siblings, sharing one `images/` folder.
 - `--html` lets the `.eyebrow` paragraphs through. `--allow-local-files` loads
   images by relative path.
@@ -36,10 +39,11 @@ npx @marp-team/marp-cli@4.5.1 <slug>.md --pdf --html --allow-local-files \
   paragraph and bullet on one line, and set Prettier's `proseWrap: preserve` for
   deck files.
 
-On a web page, feed the Markdown through Marpit with `deck.css`, and load
-`tokens.css` on the containing page. The theme reads the document root; its
-color fallbacks do not provide font faces or logo data. Do not mistake a deck
-that renders for one whose assets loaded.
+On a web page, feed the Markdown through Marpit with `deck.css` and
+`.use(ntDeck)` from `deck-engine.mjs`, and load `tokens.css` on the containing
+page. The theme reads the document root; its color fallbacks do not provide font
+faces or logo data. Do not mistake a deck that renders for one whose assets
+loaded.
 
 ## Structure
 
@@ -47,22 +51,25 @@ Front matter sets `marp: true`, `theme: nt`, `paginate: true`, and a `footer:`
 naming the client by sector and the deck's subject. Separate slides with `---`.
 Select a shape with `<!-- _class: name -->`.
 
-| Shape   | Class     | Source                                                                                                                                    |
-| ------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Cover   | `lead`    | Eyebrow, H1, one-line purpose, date sublabel. Once a deck.                                                                                |
-| Agenda  | none      | H2 plus an ordered list of three to five decisions.                                                                                       |
-| Break   | `divider` | Numbered eyebrow and an H1 naming the section.                                                                                            |
-| Point   | none      | Eyebrow, H2, at most two sentences or five bullets.                                                                                       |
-| Stats   | `stats`   | Two to six bullets, each `**figure**` then the label. Five or six wrap to two rows of three.                                              |
-| List    | `split`   | Five to six short bullets in two columns.                                                                                                 |
-| Table   | none      | A comparison of at most five rows, sourced in a sublabel.                                                                                 |
-| Data    | `dense`   | A table of at most twelve rows and five columns under a one-line H2. Every cell stays on one line; a long first cell ends in an ellipsis. |
-| Quote   | `quote`   | One blockquote; an italic last line is the attribution.                                                                                   |
-| Visual  | none      | `![bg right:40% contain](path)` beside an eyebrow and H2.                                                                                 |
-| Figure  | none      | An image alone in its paragraph; an italic line captions.                                                                                 |
-| Shot    | `shot`    | One screenshot alone in its paragraph, scaled to fill the slide uncropped; an italic line captions.                                       |
-| Compare | `compare` | Two bullets, each an image then its label on the next line.                                                                               |
-| Close   | none      | The decisions or asks, then one link.                                                                                                     |
+| Shape   | Class     | Source                                                                                                                                             |
+| ------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cover   | `lead`    | Eyebrow, H1, one-line purpose, date sublabel. Once a deck.                                                                                         |
+| Agenda  | none      | H2 plus an ordered list of three to five decisions.                                                                                                |
+| Break   | `divider` | Numbered eyebrow and an H1 naming the section.                                                                                                     |
+| Point   | none      | Eyebrow, H2, at most two sentences or five bullets.                                                                                                |
+| Stats   | `stats`   | Two to six bullets, each `**figure**` then the label. Five or six wrap to two rows of three.                                                       |
+| List    | `split`   | Five to six short bullets in two columns.                                                                                                          |
+| Table   | none      | A comparison of at most five rows, sourced in a sublabel.                                                                                          |
+| Data    | `dense`   | A table of at most twelve rows and five columns under a one-line H2. Every cell stays on one line; a long first cell ends in an ellipsis.          |
+| Cohort  | `cohort`  | A table of cohorts by period, at most eight rows. Percent cells tint by value; write a period that has not happened yet as `-`.                    |
+| Bars    | `bars`    | A table of at most eight rows whose last column is the measure, left-aligned. Rows rank from the largest.                                          |
+| Line    | `line`    | A table drawn as a line chart: the first column is the x axis and each later column a series, at most four. A bold header picks the accent series. |
+| Quote   | `quote`   | One blockquote; an italic last line is the attribution.                                                                                            |
+| Visual  | none      | `![bg right:40% contain](path)` beside an eyebrow and H2.                                                                                          |
+| Figure  | none      | An image alone in its paragraph; an italic line captions.                                                                                          |
+| Shot    | `shot`    | One screenshot alone in its paragraph, scaled to fill the slide uncropped; an italic line captions.                                                |
+| Compare | `compare` | Two bullets, each an image then its label on the next line.                                                                                        |
+| Close   | none      | The decisions or asks, then one link.                                                                                                              |
 
 In any table, a `---:` column right-aligns its figures, and a long first cell
 wraps unless the slide is `dense`. Two sets of inline marks work in a cell or a
@@ -73,6 +80,14 @@ stat label:
   (`class="down good"` for a faster load time).
 - Status: `<span class="pass">Pass</span>`, `warn`, or `fail`. Write the status
   as the word; the tint only groups it.
+
+A row's first cell marks the whole row. Bold it for the total or the row the
+headline is about; a bold last row takes a rule above, and `bars` leaves it
+unscaled. Italicize it to mute a figure too thin or too caveated to compare.
+
+Use `line` for several series or more than six points; a short single series
+reads better as `bars` or a table with change marks. Name the measure and its
+unit in the sublabel, since the chart carries no axis titles.
 
 Capture a screenshot at the viewport, not the full page: a tall capture scales
 down to a sliver.

@@ -53,6 +53,23 @@ What the September release changed, and what ships next.
 
 ---
 
+<!-- _class: cohort -->
+
+<p class="eyebrow">01 / Results</p>
+
+## September's buyers came _back_ soonest
+
+| First order | Buyers | Month 1 | Month 2 | Month 3 | Month 4 |
+| ----------- | -----: | ------- | ------- | ------- | ------- |
+| June        |  4,120 | 18.2%   | 11.4%   | 8.9%    | 7.1%    |
+| July        |  3,860 | 17.6%   | 11.9%   | 9.2%    | -       |
+| August      |  4,410 | 19.1%   | 12.3%   | -       | -       |
+| September   |  4,050 | 23.4%   | -       | -       | -       |
+
+<p class="eyebrow">Share of first-time buyers who ordered again, by month since first order</p>
+
+---
+
 <p class="eyebrow">02 / Load time</p>
 
 ## the cart is still the _slowest_ page
@@ -71,13 +88,54 @@ Cart LCP fell from 9.2 s to 6.2 s on mobile. It still trails every other page by
 
 ## every page _faster_, cart last
 
-| Page    | Mobile LCP before | Mobile LCP after |
-| ------- | ----------------- | ---------------- |
-| Home    | 7.9 s             | 4.6 s            |
-| Product | 8.4 s             | 5.0 s            |
-| Cart    | 9.2 s             | 6.2 s            |
+| Page       | Mobile LCP before | Mobile LCP after |
+| ---------- | ----------------- | ---------------- |
+| Home       | 7.9 s             | 4.6 s            |
+| Product    | 8.4 s             | 5.0 s            |
+| Cart       | 9.2 s             | 6.2 s            |
+| **Median** | 8.4 s             | 5.0 s            |
 
 <p class="eyebrow">Lighthouse mobile, audited pages</p>
+
+---
+
+<!-- _class: line -->
+
+<p class="eyebrow">02 / Load time</p>
+
+## the cart closed _half_ the gap
+
+| Week   | Home  | Product | **Cart** |
+| ------ | ----- | ------- | -------- |
+| 25 Aug | 7.9 s | 8.4 s   | 9.2 s    |
+| 1 Sep  | 7.8 s | 8.5 s   | 9.3 s    |
+| 8 Sep  | 7.6 s | 8.1 s   | 9.0 s    |
+| 15 Sep | 6.9 s | 7.2 s   | 8.6 s    |
+| 22 Sep | 5.8 s | 6.1 s   | 7.7 s    |
+| 29 Sep | 4.9 s | 5.3 s   | 6.8 s    |
+| 6 Oct  | 4.6 s | 5.0 s   | 6.3 s    |
+| 13 Oct | 4.6 s | 5.0 s   | 6.2 s    |
+
+<p class="eyebrow">Lighthouse mobile LCP, weekly median</p>
+
+---
+
+<!-- _class: bars -->
+
+<p class="eyebrow">02 / Load time</p>
+
+## scripts are _most_ of the cart's wait
+
+| Blocks first render | Time on mobile |
+| ------------------- | -------------- |
+| Third-party scripts | 2.4 s          |
+| Product images      | 1.6 s          |
+| Web fonts           | 0.7 s          |
+| Promo banner        | 0.5 s          |
+| _Everything else_   | 0.3 s          |
+| **Cart LCP**        | 6.2 s          |
+
+<p class="eyebrow">Mobile cart, median of five runs; parts overlap, so they do not sum to the total</p>
 
 ---
 

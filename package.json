@@ -1,6 +1,6 @@
 {
   "name": "@notambourine/brand-kit",
-  "version": "4.3.0",
+  "version": "4.4.0",
   "description": "NoTambourine brand assets and guidance for design, decks, and copy",
   "license": "MIT",
   "repository": {
@@ -31,6 +31,7 @@
   "//": "No exports map: consumers import stylesheets and logo files by path, and their vendor scripts walk fonts/ and logo/ whole. A map would restate the tree and go stale the first time a file is added.",
   "files": [
     "*.css",
+    "deck-engine.mjs",
     "fonts",
     "logo",
     "examples",
