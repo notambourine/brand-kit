@@ -69,7 +69,7 @@ Select a shape with `<!-- _class: name -->`.
 | Figure  | none      | An image alone in its paragraph; an italic line captions.                                                                                          |
 | Shot    | `shot`    | One screenshot alone in its paragraph, scaled to fill the slide uncropped; an italic line captions.                                                |
 | Compare | `compare` | Two bullets, each an image then its label on the next line.                                                                                        |
-| Close   | none      | The decisions or asks, then one link.                                                                                                              |
+| Close   | none      | The decisions or asks.                                                                                                                             |
 
 In any table, a `---:` column right-aligns its figures, and a long first cell
 wraps unless the slide is `dense`. Two sets of inline marks work in a cell or a

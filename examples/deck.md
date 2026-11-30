@@ -19,7 +19,7 @@ What the September release changed, and what ships next.
 
 <p class="eyebrow">Agenda</p>
 
-## four things to _decide_
+## four parts to _cover_
 
 1. Results from the September release
 2. Where load time still goes
@@ -43,9 +43,9 @@ What the September release changed, and what ships next.
 ## mobile pages got _4x_ lighter
 
 - **4x**
-  lighter mobile pages, 206 MB to 48 MB across audited pages
-- **5 s**
-  mobile LCP, down from 8.4
+  less page weight, 206 MB to 48 MB across audited pages
+- **5.0 s**
+  product LCP on mobile, down from 8.4 s
 - **0**
   layout shift on every audited page
 
@@ -74,7 +74,7 @@ What the September release changed, and what ships next.
 
 ## the cart is still the _slowest_ page
 
-Cart LCP fell from 9.2 s to 6.2 s on mobile. It still trails every other page by more than a second.
+Cart LCP fell from 9.2 s to 6.2 s on mobile. It is the only audited page that still fails the 5.0 s budget.
 
 - Third-party scripts block first render
 - Product images ship at desktop size
@@ -103,20 +103,20 @@ Cart LCP fell from 9.2 s to 6.2 s on mobile. It still trails every other page by
 
 <p class="eyebrow">02 / Load time</p>
 
-## the cart closed _half_ the gap
+## the cart fell too, and stayed _last_
 
 | Week   | Home  | Product | **Cart** |
 | ------ | ----- | ------- | -------- |
 | 25 Aug | 7.9 s | 8.4 s   | 9.2 s    |
 | 1 Sep  | 7.8 s | 8.5 s   | 9.3 s    |
-| 8 Sep  | 7.6 s | 8.1 s   | 9.0 s    |
-| 15 Sep | 6.9 s | 7.2 s   | 8.6 s    |
-| 22 Sep | 5.8 s | 6.1 s   | 7.7 s    |
-| 29 Sep | 4.9 s | 5.3 s   | 6.8 s    |
-| 6 Oct  | 4.6 s | 5.0 s   | 6.3 s    |
+| 8 Sep  | 7.9 s | 8.3 s   | 9.1 s    |
+| 15 Sep | 8.0 s | 8.4 s   | 9.2 s    |
+| 22 Sep | 7.9 s | 8.4 s   | 9.2 s    |
+| 29 Sep | 7.7 s | 8.2 s   | 9.0 s    |
+| 6 Oct  | 4.7 s | 5.1 s   | 6.4 s    |
 | 13 Oct | 4.6 s | 5.0 s   | 6.2 s    |
 
-<p class="eyebrow">Lighthouse mobile LCP, weekly median</p>
+<p class="eyebrow">Lighthouse mobile LCP, weekly median; released 30 September 2026</p>
 
 ---
 
@@ -124,7 +124,7 @@ Cart LCP fell from 9.2 s to 6.2 s on mobile. It still trails every other page by
 
 <p class="eyebrow">02 / Load time</p>
 
-## scripts are _most_ of the cart's wait
+## scripts are the cart's _longest_ wait
 
 | Blocks first render | Time on mobile |
 | ------------------- | -------------- |
@@ -135,7 +135,7 @@ Cart LCP fell from 9.2 s to 6.2 s on mobile. It still trails every other page by
 | _Everything else_   | 0.3 s          |
 | **Cart LCP**        | 6.2 s          |
 
-<p class="eyebrow">Mobile cart, median of five runs; parts overlap, so they do not sum to the total</p>
+<p class="eyebrow">Mobile cart, median of five runs; the parts overlap</p>
 
 ---
 
@@ -204,7 +204,7 @@ Cart LCP fell from 9.2 s to 6.2 s on mobile. It still trails every other page by
 
 <!-- _class: quote -->
 
-> Checkout feels instant now. Support tickets about the cart stopped.
+> Product pages open as fast as I can tap. The cart is the one we still hear about.
 >
 > _Head of ecommerce_
 
@@ -216,7 +216,7 @@ Cart LCP fell from 9.2 s to 6.2 s on mobile. It still trails every other page by
 
 ## one budget, _enforced_
 
-CI fails a pull request that adds page weight past the budget. The number stays where this release put it.
+CI fails a pull request that adds page weight past the budget. Pages stay as light as this release made them.
 
 ---
 
@@ -261,8 +261,6 @@ _The same check, as the reviewer sees it._
 
 ## what we need _today_
 
-1. Approve removing the reviews widget from the cart
+1. Approve deferring the reviews widget on the cart
 2. Name an owner for the page-weight budget
 3. Confirm the November release window
-
-[Start a conversation](https://notambourine.com/tom)
