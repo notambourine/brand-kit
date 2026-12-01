@@ -58,6 +58,9 @@ and is not a deck to send.
   summary slide.
 - Pick a shape because the content has its structure, never to vary the deck.
 - Skip dividers under ten slides.
+- Close on direction that generates work, never on a finished list of items. A
+  list of five tests gets picked apart line by line; a focus, a size, and a way
+  of choosing get settled in order and start the work.
 - Write for the reader in the room: plain words in the headline, the metric's
   name and unit in the sublabel.
 
@@ -85,7 +88,7 @@ Select a shape with `<!-- _class: name -->`.
 | Figure  | none      | A small image needs a caption.                             | An image alone in its paragraph; an italic line captions.                                                                       |
 | Shot    | `shot`    | One screenshot is the evidence.                            | One screenshot alone in its paragraph, scaled to fill the slide uncropped; an italic line captions.                             |
 | Compare | `compare` | Two screenshots differ in a way worth seeing.              | Two bullets, each an image then its label on the next line.                                                                     |
-| Close   | none      | Always, last.                                              | What happens next, stated as status: what, and when.                                                                            |
+| Close   | none      | Always, last.                                              | The direction, broad to narrow: the focus and its evidence, the size of the effort, how the work gets chosen.                   |
 
 In any table, a `---:` column right-aligns its figures, and a long first cell
 wraps unless the slide is `dense`. Two sets of inline marks work in a cell or a

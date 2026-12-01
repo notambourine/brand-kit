@@ -23,7 +23,7 @@ Each headline says when to reach for the shape. A deck uses a few of them.
 
 1. What the September release changed
 2. Where the cart stands
-3. What is planned for next quarter
+3. Where next quarter focuses
 
 ---
 
@@ -254,11 +254,8 @@ _The same check, as the reviewer sees it._
 
 <p class="eyebrow">Close / no class</p>
 
-## end on what happens _next_
+## end on direction, broad to _narrow_
 
-- The reviews widget loads after the cart shows
-- Product images are sized for phones
-- The promo banner has its space reserved
-- A page-weight budget fails any change that breaks it
-
-<p class="eyebrow">Planned for the November release</p>
+1. **Focus:** the cart, the slowest audited page and the last step before payment
+2. **Size:** one November release of three or four changes
+3. **How:** the changes get picked in a working session, scripts first
