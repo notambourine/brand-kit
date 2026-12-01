@@ -11,7 +11,7 @@ footer: Ecommerce retailer / Site speed review
 
 # pages that load _faster_
 
-What the September release changed, and the three decisions it leaves.
+What the September release changed, and where next quarter focuses.
 
 <p class="eyebrow">October 2026</p>
 
@@ -19,11 +19,11 @@ What the September release changed, and the three decisions it leaves.
 
 <p class="eyebrow">Agenda</p>
 
-## what shipped, then what we _align_ on
+## what shipped, then what comes _next_
 
 1. What the September release changed
-2. Where the cart still stands
-3. Next quarter's plan, for your agreement
+2. Where the cart stands
+3. Where next quarter focuses
 
 ---
 
@@ -103,19 +103,8 @@ What the September release changed, and the three decisions it leaves.
 
 <p class="eyebrow">03 / Next quarter</p>
 
-## next quarter starts with the cart's _scripts_
+## next quarter focuses on the _cart_
 
-- Load the reviews widget after the cart shows
-- Size product images for phones
-- Reserve space for the promo banner
-- Set a page-weight budget and fail any change that breaks it
-
----
-
-<p class="eyebrow">04 / Decisions</p>
-
-## three decisions we need _today_
-
-1. Approve deferring the reviews widget on the cart
-2. Name an owner for the page-weight budget
-3. Confirm the November release window
+1. **Focus:** the cart, the slowest audited page and the last step before payment
+2. **Size:** one November release of three or four changes
+3. **How:** the changes get picked in a working session, scripts first

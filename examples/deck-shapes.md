@@ -19,11 +19,11 @@ Each headline says when to reach for the shape. A deck uses a few of them.
 
 <p class="eyebrow">Agenda / no class</p>
 
-## the work done, then what to _align_ on
+## the work done, then what comes _next_
 
 1. What the September release changed
-2. Where the cart still stands
-3. Next quarter's plan, for your agreement
+2. Where the cart stands
+3. Where next quarter focuses
 
 ---
 
@@ -254,8 +254,8 @@ _The same check, as the reviewer sees it._
 
 <p class="eyebrow">Close / no class</p>
 
-## end on the _asks_
+## end on direction, broad to _narrow_
 
-1. Approve deferring the reviews widget on the cart
-2. Name an owner for the page-weight budget
-3. Confirm the November release window
+1. **Focus:** the cart, the slowest audited page and the last step before payment
+2. **Size:** one November release of three or four changes
+3. **How:** the changes get picked in a working session, scripts first
