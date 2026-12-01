@@ -1,6 +1,6 @@
 {
   "proseWrap": "always",
   "overrides": [
-    { "files": "examples/deck.md", "options": { "proseWrap": "preserve" } }
+    { "files": "examples/deck*.md", "options": { "proseWrap": "preserve" } }
   ]
 }
