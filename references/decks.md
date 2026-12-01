@@ -48,10 +48,10 @@ loaded.
 ## Say each thing once
 
 `examples/deck.md` is the deck to copy: cover, agenda, results, what is left,
-the plan, the asks. `examples/deck-shapes.md` is the catalogue, one slide a
-shape, and is not a deck to send.
+what comes next. `examples/deck-shapes.md` is the catalogue, one slide a shape,
+and is not a deck to send.
 
-- Use the fewest slides that carry the meeting. Eight is typical.
+- Use the fewest slides that carry the meeting. Seven is typical.
 - Make each point on one slide. Two slides with the same takeaway are one slide;
   keep the shape that shows it best.
 - Show each figure once. A stat card is not repeated as a table row or in a
@@ -67,25 +67,25 @@ Front matter sets `marp: true`, `theme: nt`, `paginate: true`, and a `footer:`
 naming the client by sector and the deck's subject. Separate slides with `---`.
 Select a shape with `<!-- _class: name -->`.
 
-| Shape   | Class     | Reach for it when                                                | Source                                                                                                                          |
-| ------- | --------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Cover   | `lead`    | Always, first.                                                   | Eyebrow, H1, one-line purpose, date sublabel.                                                                                   |
-| Agenda  | none      | The meeting reports work and needs agreement on what comes next. | H2 plus an ordered list of three to five items: the work done, then the next steps to align on.                                 |
-| Break   | `divider` | A section starts in a deck long enough to need sections.         | Numbered eyebrow and an H1 naming the section.                                                                                  |
-| Point   | none      | One claim needs its reason or a short list.                      | Eyebrow, H2, at most two sentences or five bullets.                                                                             |
-| Stats   | `stats`   | Two to six figures are the finding.                              | Bullets, each `**figure**` then the label. Five or six wrap to two rows of three.                                               |
-| List    | `split`   | Five or six short items would overflow one column.               | Short bullets; the theme sets them in two columns.                                                                              |
-| Table   | none      | Up to five rows compare on two or three measures.                | A table, sourced in a sublabel.                                                                                                 |
-| Data    | `dense`   | The reader needs every row, up to twelve.                        | A table of at most five columns under a one-line H2. Every cell stays on one line; a long first cell ends in an ellipsis.       |
-| Cohort  | `cohort`  | Groups are followed over time: retention, repeat purchase.       | A table of cohorts by period, at most eight rows. Percent cells tint by value; write a period that has not happened yet as `-`. |
-| Bars    | `bars`    | One measure ranks categories.                                    | A table of at most eight rows whose last column is the measure, left-aligned. Order rows from the largest.                      |
-| Line    | `line`    | A trend runs over several series or more than six points.        | A table: the first column is the x axis and each later column a series, at most four. A bold header picks the accent series.    |
-| Quote   | `quote`   | The client's own words make the point.                           | One blockquote; an italic last line is the attribution.                                                                         |
-| Visual  | none      | An image supports a point without being the point.               | `![bg right:40% contain](path)` beside an eyebrow and H2.                                                                       |
-| Figure  | none      | A small image needs a caption.                                   | An image alone in its paragraph; an italic line captions.                                                                       |
-| Shot    | `shot`    | One screenshot is the evidence.                                  | One screenshot alone in its paragraph, scaled to fill the slide uncropped; an italic line captions.                             |
-| Compare | `compare` | Two screenshots differ in a way worth seeing.                    | Two bullets, each an image then its label on the next line.                                                                     |
-| Close   | none      | Always, last.                                                    | The decisions or asks.                                                                                                          |
+| Shape   | Class     | Reach for it when                                          | Source                                                                                                                          |
+| ------- | --------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Cover   | `lead`    | Always, first.                                             | Eyebrow, H1, one-line purpose, date sublabel.                                                                                   |
+| Agenda  | none      | The meeting reports work and what comes next.              | H2 plus an ordered list of three to five items: the work done, then what comes next.                                            |
+| Break   | `divider` | A section starts in a deck long enough to need sections.   | Numbered eyebrow and an H1 naming the section.                                                                                  |
+| Point   | none      | One claim needs its reason or a short list.                | Eyebrow, H2, at most two sentences or five bullets.                                                                             |
+| Stats   | `stats`   | Two to six figures are the finding.                        | Bullets, each `**figure**` then the label. Five or six wrap to two rows of three.                                               |
+| List    | `split`   | Five or six short items would overflow one column.         | Short bullets; the theme sets them in two columns.                                                                              |
+| Table   | none      | Up to five rows compare on two or three measures.          | A table, sourced in a sublabel.                                                                                                 |
+| Data    | `dense`   | The reader needs every row, up to twelve.                  | A table of at most five columns under a one-line H2. Every cell stays on one line; a long first cell ends in an ellipsis.       |
+| Cohort  | `cohort`  | Groups are followed over time: retention, repeat purchase. | A table of cohorts by period, at most eight rows. Percent cells tint by value; write a period that has not happened yet as `-`. |
+| Bars    | `bars`    | One measure ranks categories.                              | A table of at most eight rows whose last column is the measure, left-aligned. Order rows from the largest.                      |
+| Line    | `line`    | A trend runs over several series or more than six points.  | A table: the first column is the x axis and each later column a series, at most four. A bold header picks the accent series.    |
+| Quote   | `quote`   | The client's own words make the point.                     | One blockquote; an italic last line is the attribution.                                                                         |
+| Visual  | none      | An image supports a point without being the point.         | `![bg right:40% contain](path)` beside an eyebrow and H2.                                                                       |
+| Figure  | none      | A small image needs a caption.                             | An image alone in its paragraph; an italic line captions.                                                                       |
+| Shot    | `shot`    | One screenshot is the evidence.                            | One screenshot alone in its paragraph, scaled to fill the slide uncropped; an italic line captions.                             |
+| Compare | `compare` | Two screenshots differ in a way worth seeing.              | Two bullets, each an image then its label on the next line.                                                                     |
+| Close   | none      | Always, last.                                              | What happens next, stated as status: what, and when.                                                                            |
 
 In any table, a `---:` column right-aligns its figures, and a long first cell
 wraps unless the slide is `dense`. Two sets of inline marks work in a cell or a

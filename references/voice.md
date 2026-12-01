@@ -35,6 +35,9 @@ where each one lives.
   with us inside it. A proposal or SOW names the parties. Never write "I".
 - Back claims with client numbers, shared with permission. For an unnamed
   client, state the metric, the comparison, and the measurement window.
+- Report status, facts, and what the numbers show. Never tell the client what to
+  do or ask for sign-off: no `Name an owner`, `Needed from you`, or
+  `for your agreement`. State what happens next and when.
 - Say "platform", not a vendor, unless the reader runs on it.
 - Describe constraints without blaming whoever built the system.
 - Sentence case; uppercase only for pink eyebrows and deck footers. ASCII
