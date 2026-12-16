@@ -35,10 +35,32 @@ bubbles and cookie banners.
   icon fonts out of the interface.
 - Use existing logo artwork; never redraw it. Follow README for asset selection
   and regeneration. Reserve `--font-wordmark` for the lockup, never headings.
-  Keep body type small. Set running text in `--font-body` and labels and buttons
-  in `--font-accent`; both are JetBrains Mono, so never add a second monospace.
-- Emphasize one word per headline with `<em>`; preserve the supplied drawn
-  italic.
+  Set body text in `--font-body` and controls in `--font-accent`. Both use
+  JetBrains Mono. Reserve `--fs-reading` for long articles. Keep controls and
+  data tables compact.
+- Use the drawn pink italic when a word deserves extra attention. A headline can
+  stand on its own without emphasis.
+
+## Introduce the firm alongside its work
+
+Start with the [homepage example](../examples/hero.html). Keep the static lockup
+in the H1 and leave it out of the home header. On other pages the header carries
+the lockup.
+
+- If shipping data is available, place the heatmap and its `.nt-strip` between
+  the lockup and the introduction. Hide both until the data arrives.
+- In `.nt-intro`, give the headline and the large primary action to the left
+  column. The right column shows one engagement. On a phone the introduction
+  comes first.
+- Use [an engagement](../examples/engagement.html) to put a result in context.
+  Keep the comparison and source visible. Use the disclosure for details that
+  help explain the result. Follow the
+  [case study rules](case-studies/README.md).
+- Use `.nt-result` alone when the surrounding page already explains the project.
+  Name each metric and put the earlier value first. The arrow is decorative.
+  Include "to" for screen readers.
+- Keep the shipping board's own table, trend indicators and activity list. Apply
+  `.nt-board-intro` only to the heading and copy above the heatmap.
 
 ## Layout
 
@@ -49,9 +71,9 @@ bubbles and cookie banners.
   generous space between blocks.
 - Align the header, every section, and the footer to one container: `--page-max`
   wide with a `--gutter` each side.
-- For long documents, wrap the Markdown output in `.nt-prose` from `prose.css`.
-  Set density on the container with the body tokens on screen and about 9.5pt on
-  paper.
+- For [reading pages](../examples/prose.html), put `.nt-prose` inside
+  `.nt-reading`. Use the document stylesheet for print. It sets the type size
+  independently.
 
 ## Markdown in documents
 

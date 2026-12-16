@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Compare NoTambourine homepages</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font:
+          14px system-ui,
+          sans-serif;
+      }
+      body {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+        background: Canvas;
+        color: CanvasText;
+      }
+      nav,
+      fieldset,
+      section {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      nav {
+        padding: 0.65rem 1rem;
+        flex-wrap: wrap;
+        border-bottom: 1px solid GrayText;
+        justify-content: space-between;
+      }
+      fieldset {
+        padding: 0;
+        border: 0;
+        margin: 0;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+      }
+      fieldset label,
+      a {
+        padding: 0.5rem 0.75rem;
+        cursor: pointer;
+        border-radius: 0.35rem;
+      }
+      fieldset label:hover {
+        text-decoration: underline;
+      }
+      fieldset label:has(:checked) {
+        background: CanvasText;
+        color: Canvas;
+      }
+      fieldset label:has(:focus-visible) {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+      }
+      input[type="radio"] {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+      }
+      a {
+        color: inherit;
+      }
+      section label {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        cursor: pointer;
+      }
+      iframe {
+        display: block;
+        margin: auto;
+        flex: 1;
+        min-height: 0;
+        border: 0;
+        width: 100%;
+      }
+      body:has(#phone:checked) iframe {
+        max-width: 390px;
+        outline: 1px solid GrayText;
+      }
+      select {
+        font: inherit;
+        padding: 0.4rem;
+        border-radius: 0.3rem;
+      }
+      @media (max-width: 620px) {
+        nav {
+          padding: 0.5rem;
+          justify-content: center;
+        }
+        fieldset label,
+        a {
+          padding: 0.45rem;
+        }
+        :root {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Design comparison">
+      <fieldset aria-label="Homepage">
+        <label><input type="radio" name="page" value="current" />Kit 4.7</label>
+        <label
+          ><input type="radio" name="page" value="editorial" />A ·
+          Editorial</label
+        >
+        <label
+          ><input type="radio" name="page" value="results" />B · Results</label
+        >
+        <label
+          ><input type="radio" name="page" value="letter" />C · Letter</label
+        >
+        <label
+          ><input type="radio" name="page" value="site" checked />B ·
+          Site</label
+        >
+      </fieldset>
+      <select aria-label="Site page" id="screen">
+        <option value="home">Homepage</option>
+        <option value="velocity">Shipping board</option>
+        <option value="beliefs">What we believe</option>
+        <option value="culture">How we work</option>
+      </select>
+      <section aria-label="Preview settings">
+        <label><input type="checkbox" id="phone" />Phone</label>
+        <label><input type="checkbox" id="light" />Light</label>
+        <a href="https://notambourine.com/" target="_blank" rel="noopener"
+          >Live site ↗</a
+        >
+      </section>
+    </nav>
+    <iframe title="Homepage preview"></iframe>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const surface = document.querySelector("#screen");
+      surface.value = params.get("view") || "home";
+      if (!surface.value) surface.value = "home";
+      const frame = document.querySelector("iframe");
+      const phone = document.querySelector("#phone");
+      const light = document.querySelector("#light");
+      for (const radio of document.querySelectorAll("[name=page]")) {
+        if (radio.value === params.get("page")) radio.checked = true;
+      }
+      phone.checked = params.has("phone");
+      light.checked = params.has("light");
+
+      function preview() {
+        const page = document.querySelector("[name=page]:checked").value;
+        const state = new URLSearchParams({ page });
+        surface.hidden = page !== "site";
+        if (!surface.hidden) state.set("view", surface.value);
+        document.querySelector('a[target="_blank"]').href =
+          "https://notambourine.com/" +
+          (surface.hidden || surface.value === "home" ? "" : surface.value);
+        if (phone.checked) state.set("phone", "1");
+        if (light.checked) state.set("light", "1");
+        history.replaceState(null, "", "?" + state);
+        const story =
+          page === "current" ? "shell--page" : "exploration-home--" + page;
+        const url =
+          "/iframe.html?viewMode=story&id=" +
+          story +
+          "&globals=theme:" +
+          (light.checked ? "light" : "dark") +
+          (surface.hidden
+            ? ""
+            : "&screen=" + surface.value + (phone.checked ? "&phone=1" : ""));
+        if (frame.getAttribute("src") !== url) frame.src = url;
+      }
+      document.querySelector("nav").addEventListener("change", preview);
+      preview();
+    </script>
+  </body>
+</html>
