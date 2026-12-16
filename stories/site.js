@@ -1,3 +1,4 @@
+import hero from "../examples/hero.html?raw";
 import beliefs from "../doctrine/SOUL.md?raw";
 import culture from "../doctrine/CULTURE.md?raw";
 import board from "./shipping.json";
@@ -17,13 +18,13 @@ const pages = {
   velocity: "Shipping board",
 };
 
-function link(view, text = pages[view]) {
+function link(view, text = pages[view], className = "") {
   const search = new URLSearchParams(location.search);
   const params = new URLSearchParams({ page: "site", view });
   if (search.get("globals")?.includes("theme:light")) params.set("light", "1");
   if (search.has("phone")) params.set("phone", "1");
   const current = search.get("screen") === view ? ' aria-current="page"' : "";
-  return `<a href="/compare?${params}" target="_top"${current}>${text}</a>`;
+  return `<a href="/compare?${params}" target="_top"${className ? ` class="${className}"` : ""}${current}>${text}</a>`;
 }
 
 function heatmap() {
@@ -104,34 +105,29 @@ function footer(logo) {
   </footer>`;
 }
 
-function home({ category, heading, intro, services, contact, result }) {
-  return `<main class="site-home">
-    <h1><img src="/logo/lockup.svg" alt="NoTambourine" width="465" height="136"></h1>
-    ${heatmap()}
-    <div class="site-strip">
+function home() {
+  const activity = `${heatmap()}
+    <div class="nt-strip">
       ${link("velocity", "Shipping board →")}
       <span>${number(board.counts.merged.d7)} pull requests merged in 7 days</span>
       <span>${number(board.counts.deploy.d30)} production deploys in 30 days</span>
       ${snapshot}
-    </div>
-    <div class="site-split">
-      <section>${category}<h2>${heading}</h2><p>${intro}</p><p>${services}</p>${contact}</section>
-      <aside><p class="eyebrow">Recent work</p>${result}
-        <details><summary>About the redesign</summary>
-          <p>An ecommerce retailer moved to a new platform. Phones accounted for three quarters of visits. Paid shopping spend roughly doubled in the second week, so we can't attribute the increase in orders to the redesign alone.</p>
-        </details>
-      </aside>
-    </div>
-    <div class="site-strip"><span>The people you meet do the work</span><span>You keep what we build</span>${link("beliefs", "What we believe →")}</div>
-  </main>`;
+    </div>`;
+  return `<main>${hero
+    .replace("<!-- Shipping board -->", activity)
+    .replace(
+      /<a href="\/beliefs">[^<]+<\/a>/,
+      link("beliefs", "What we believe →"),
+    )}</main>`;
 }
 
 function shipping(contact) {
   return `<main class="site-board">
+    <header class="nt-board-intro">
     <p class="eyebrow">Shipping board</p>
     <h1>How often we <em>ship</em>.</h1>
     <p>In the 30 days ending ${date}, we shipped on ${board.shipped.d30.days} days. The median time from opening a pull request to merging it was ${(board.mergeWait.d30 / 3600).toFixed(1)} h.</p>
-    <p>${snapshot}</p>
+    <p>${snapshot}</p></header>
     <h2>Commits per day, past year</h2>${heatmap()}
     ${shippingTable}
     ${contact}
@@ -161,14 +157,15 @@ function reading(view, contact) {
       return `<p>${text}</p>`;
     })
     .join("");
-  return `<main class="site-doc"><article class="nt-prose">${article}</article>${contact}</main>`;
+  return `<main class="nt-reading"><article class="nt-prose">${article}</article>${contact}</main>`;
 }
 
-export function sitePreview(copy) {
+export function sitePreview(contact) {
   const view = new URLSearchParams(location.search).get("screen") || "home";
   const logo = link(
     "home",
-    '<img src="/logo/lockup.svg" alt="NoTambourine home" width="154" height="45">',
+    '<img src="/logo/lockup.svg" alt="NoTambourine home" width="465" height="136">',
+    "nt-brand",
   );
   return `<div class="site-preview">
     <header class="nt-header">
@@ -176,7 +173,7 @@ export function sitePreview(copy) {
       <nav class="nt-header__links" aria-label="Primary">${nav.map((key) => link(key)).join("")}</nav>
       <a class="nt-header__cta nt-btn nt-btn--secondary nt-btn--sm" href="${origin}/tom" target="_blank" rel="noopener">Book a call</a>
     </header>
-    ${view === "velocity" ? shipping(copy.contact) : nav.includes(view) ? reading(view, copy.contact) : home(copy)}
+    ${view === "velocity" ? shipping(contact) : nav.includes(view) ? reading(view, contact) : home()}
     ${footer(logo)}
   </div>`;
 }

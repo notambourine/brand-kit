@@ -89,8 +89,7 @@ function page(direction, hero, sections) {
 }
 
 export const Site = {
-  render: () =>
-    sitePreview({ category, heading, intro, services, contact, result }),
+  render: () => sitePreview(contact),
 };
 
 export const Editorial = {

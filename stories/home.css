@@ -1,6 +1,6 @@
 .study {
   --reading: var(--font-body);
-  --size: 0.9375rem;
+  --size: var(--fs-reading);
   font-size: var(--size);
   line-height: 1.6;
   background: var(--bg);
@@ -20,9 +20,6 @@
 
 .study .nt-header a:hover {
   color: var(--accent-text);
-}
-.study .nt-btn {
-  box-shadow: none;
 }
 .study p:not(.eyebrow, .study-note) {
   font: var(--size)/1.65 var(--reading);

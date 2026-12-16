@@ -4,14 +4,22 @@ import hero from "../examples/hero.html?raw";
 
 export default { title: "Shell", parameters: { layout: "fullscreen" } };
 
-export const Header = { render: () => header };
-export const Footer = { render: () => footer };
-export const Hero = { render: () => hero };
+function preview(html) {
+  return html.replace(
+    /href="\//g,
+    'target="_blank" rel="noopener" href="https://notambourine.com/',
+  );
+}
+
+export const Header = { render: () => preview(header) };
+export const Footer = { render: () => preview(footer) };
+export const Hero = { render: () => preview(hero) };
 export const Page = {
-  render:
-    () => `<div style="min-height: 100vh; display: flex; flex-direction: column">
-    ${header.replace(/<a href="\/" class="nt-brand"[\s\S]*?<\/a>/, "")}
-    <main style="flex: 1; display: flex; flex-direction: column; justify-content: center">${hero}</main>
-    ${footer}
-  </div>`,
+  render: () => {
+    const homeHeader = header.replace(
+      /<a href="\/" class="nt-brand"[\s\S]*?<\/a>/,
+      "",
+    );
+    return preview(`${homeHeader}<main>${hero}</main>${footer}`);
+  },
 };
