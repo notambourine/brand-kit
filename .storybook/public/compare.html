@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Compare NoTambourine homepages</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font:
+          14px system-ui,
+          sans-serif;
+      }
+      body {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+        background: Canvas;
+        color: CanvasText;
+      }
+      nav,
+      fieldset,
+      section {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      nav {
+        padding: 0.65rem 1rem;
+        flex-wrap: wrap;
+        border-bottom: 1px solid GrayText;
+        justify-content: space-between;
+      }
+      fieldset {
+        padding: 0;
+        border: 0;
+        margin: 0;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+      }
+      fieldset label,
+      a {
+        padding: 0.5rem 0.75rem;
+        cursor: pointer;
+        border-radius: 0.35rem;
+      }
+      fieldset label:hover {
+        text-decoration: underline;
+      }
+      fieldset label:has(:checked) {
+        background: CanvasText;
+        color: Canvas;
+      }
+      fieldset label:has(:focus-visible) {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+      }
+      input[type="radio"] {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+      }
+      a {
+        color: inherit;
+      }
+      section label {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        cursor: pointer;
+      }
+      iframe {
+        display: block;
+        margin: auto;
+        flex: 1;
+        min-height: 0;
+        border: 0;
+        width: 100%;
+      }
+      body:has(#phone:checked) iframe {
+        max-width: 390px;
+        outline: 1px solid GrayText;
+      }
+      @media (max-width: 620px) {
+        nav {
+          padding: 0.5rem;
+          justify-content: center;
+        }
+        fieldset label,
+        a {
+          padding: 0.45rem;
+        }
+        :root {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Design comparison">
+      <fieldset aria-label="Homepage">
+        <label
+          ><input type="radio" name="page" value="current" />Current kit</label
+        >
+        <label
+          ><input type="radio" name="page" value="editorial" checked />A ·
+          Editorial</label
+        >
+        <label
+          ><input type="radio" name="page" value="results" />B · Results</label
+        >
+        <label
+          ><input type="radio" name="page" value="letter" />C · Letter</label
+        >
+      </fieldset>
+      <section aria-label="Preview settings">
+        <label><input type="checkbox" id="phone" />Phone</label>
+        <label><input type="checkbox" id="light" />Light</label>
+        <a href="https://notambourine.com/" target="_blank" rel="noopener"
+          >Live site ↗</a
+        >
+      </section>
+    </nav>
+    <iframe title="Homepage preview"></iframe>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const frame = document.querySelector("iframe");
+      const phone = document.querySelector("#phone");
+      const light = document.querySelector("#light");
+      for (const radio of document.querySelectorAll("[name=page]")) {
+        if (radio.value === params.get("page")) radio.checked = true;
+      }
+      phone.checked = params.has("phone");
+      light.checked = params.has("light");
+
+      function preview() {
+        const page = document.querySelector("[name=page]:checked").value;
+        const state = new URLSearchParams({ page });
+        if (phone.checked) state.set("phone", "1");
+        if (light.checked) state.set("light", "1");
+        history.replaceState(null, "", "?" + state);
+        const story =
+          page === "current" ? "shell--page" : "exploration-home--" + page;
+        const url =
+          "/iframe.html?viewMode=story&id=" +
+          story +
+          "&globals=theme:" +
+          (light.checked ? "light" : "dark");
+        if (frame.getAttribute("src") !== url) frame.src = url;
+      }
+      document.querySelector("nav").addEventListener("change", preview);
+      preview();
+    </script>
+  </body>
+</html>
