@@ -1,6 +1,7 @@
 import beliefs from "../doctrine/SOUL.md?raw";
 import culture from "../doctrine/CULTURE.md?raw";
 import board from "./shipping.json";
+import shippingTable from "./shipping-table.html?raw";
 import "./site.css";
 
 const origin = "https://notambourine.com";
@@ -126,62 +127,13 @@ function home({ category, heading, intro, services, contact, result }) {
 }
 
 function shipping(contact) {
-  const windows = {
-    today: "Today",
-    d7: "7 days",
-    d30: "30 days",
-    d90: "90 days",
-    all: "Since Apr 2026",
-  };
-  const rows = {
-    shipped: "Days we shipped",
-    mergeWait: "Median time to merge",
-    deploy: "Production deploys",
-    merged: "Pull requests merged",
-    opened: "Pull requests opened",
-    issue: "Issues opened",
-    commit: "Commits",
-    lines_added: "Lines added",
-    lines_removed: "Lines removed",
-    ai_sessions: "Agent sessions",
-    ai_tokens: "Agent tokens",
-  };
-  function metric(key, period) {
-    if (key === "shipped")
-      return `${board.shipped[period].days} of ${board.shipped[period].of}`;
-    if (key === "mergeWait") {
-      const seconds = board.mergeWait[period];
-      return seconds == null ? "N/A" : (seconds / 3600).toFixed(1) + " h";
-    }
-    return number(board.counts[key][period]);
-  }
-  const events = {
-    opened: "Pull request opened",
-    merged: "Pull request merged",
-    deploy: "Deployed to production",
-    release: "Release published",
-  };
   return `<main class="site-board">
     <p class="eyebrow">Shipping board</p>
     <h1>How often we <em>ship</em>.</h1>
-    <p>In the 30 days ending ${date}, we shipped on ${board.shipped.d30.days} days. The median time from opening a pull request to merging it was ${metric("mergeWait", "d30")}.</p>
+    <p>In the 30 days ending ${date}, we shipped on ${board.shipped.d30.days} days. The median time from opening a pull request to merging it was ${(board.mergeWait.d30 / 3600).toFixed(1)} h.</p>
     <p>${snapshot}</p>
     <h2>Commits per day, past year</h2>${heatmap()}
-    <div class="site-scroll" tabindex="0" role="region" aria-label="Shipping counts by period">
-      <table><thead><tr><th scope="col">Activity</th>${Object.values(windows)
-        .map((label) => `<th scope="col">${label}</th>`)
-        .join("")}</tr></thead>
-      <tbody>${Object.entries(rows)
-        .map(
-          ([key, label]) =>
-            `<tr><th scope="row">${label}</th>${Object.keys(windows)
-              .map((id) => `<td>${metric(key, id)}</td>`)
-              .join("")}</tr>`,
-        )
-        .join("")}</tbody></table>
-    </div>
-    <h2>Recent activity · UTC</h2>
-    <ul>${board.recent.map(({ ts, kind }) => `<li><time datetime="${utc(ts)}">${utc(ts).slice(11, 16)}</time> ${events[kind] ?? kind}</li>`).join("")}</ul>
+    ${shippingTable}
     ${contact}
   </main>`;
 }

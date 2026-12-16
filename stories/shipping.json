@@ -1,56 +1,24 @@
 {
   "generatedAt": 1797455724,
   "shipped": {
-    "today": { "days": 1, "of": 1 },
-    "d7": { "days": 5, "of": 7 },
-    "d30": { "days": 21, "of": 30 },
-    "d90": { "days": 70, "of": 90 },
-    "all": { "days": 188, "of": 260 }
+    "d30": {
+      "days": 21
+    }
   },
   "mergeWait": {
-    "today": 125617,
-    "d7": 58098,
-    "d30": 29332,
-    "d90": 20769,
-    "all": 8120
+    "d30": 29332
   },
   "counts": {
-    "merged": { "today": 25, "d7": 149, "d30": 629, "d90": 1910, "all": 3806 },
-    "deploy": { "today": 34, "d7": 77, "d30": 337, "d90": 1678, "all": 2808 },
+    "merged": {
+      "d7": 149
+    },
+    "deploy": {
+      "d30": 337
+    },
     "commit": {
-      "today": 98,
-      "d7": 562,
-      "d30": 2621,
-      "d90": 8285,
-      "all": 15773
-    },
-    "issue": { "today": 7, "d7": 71, "d30": 331, "d90": 895, "all": 2188 },
-    "opened": { "today": 16, "d7": 167, "d30": 716, "d90": 2108, "all": 4258 },
-    "lines_added": {
-      "today": 12651,
-      "d7": 45243,
-      "d30": 151215,
-      "d90": 594494,
-      "all": 1440384
-    },
-    "lines_removed": {
-      "today": 1645,
-      "d7": 18284,
-      "d30": 58976,
-      "d90": 210309,
-      "all": 534846
-    },
-    "ai_sessions": { "today": 0, "d7": 0, "d30": 0, "d90": 0, "all": 0 },
-    "ai_tokens": { "today": 0, "d7": 0, "d30": 0, "d90": 0, "all": 0 }
+      "d30": 2621
+    }
   },
-  "recent": [
-    { "kind": "opened", "ts": 1797455678 },
-    { "kind": "release", "ts": 1797455327 },
-    { "kind": "deploy", "ts": 1797455299 },
-    { "kind": "merged", "ts": 1797455296 },
-    { "kind": "opened", "ts": 1797455043 },
-    { "kind": "merged", "ts": 1797453354 }
-  ],
   "heatmap": {
     "startDay": 20436,
     "counts": [
