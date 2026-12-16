@@ -7,31 +7,28 @@ we work). Run `/nt-voice:human-voice` on anything clients or strangers see.
 
 ### Headline options
 
-Use one at a time. The site decides which headline goes where.
+Our first choice is `We build software for people building companies.`
+
+Three alternatives, each meant to stand on its own.
 
 - `A little more engineering behind your ambitions.`
-- `We build software for people building companies.`
 - `A small engineering firm for people building big things.`
 - `A small company in the business of helping other companies grow.`
-- `A small engineering firm for growing businesses.`
 
-For new copy, picture someone who already knows what they want to build.
-"A little more" gives their team credit for the work already underway. In
-"We build software for people building companies," the repeated verb tells you
-what each of us brings to the job.
+Write for someone who already has plans for the business. Give their team
+credit for the work underway and be specific about where we can help.
 
 ### Supporting copy
 
 - `NoTambourine · a boutique AI-native engineering agency`, or under the
   wordmark the eyebrow `Boutique AI-native engineering agency`
 - `We want you to keep hiring us because the last project paid off.`
-- `A skunkworks team that moves your numbers.`
-- `Senior engineers who join your team and lead delivery.`
+- `An engineering team of your own, for as long as you need one.`
+- `We learn a lot about your business by working on it.`
 - `Platform migrations, redesigns, site speed, and ongoing engineering.`
 - `Launch a product, automate routine work, or connect systems and data.`
-- `We plan each project around the business result it should produce.`
-- `Start a conversation`, linked to https://notambourine.com/tom
-- The headings in `doctrine/SOUL.md`
+- `We're comfortable working toward someone else's vision. We'll have plenty of opinions about how to get there.`
+- [Talk to Tom](https://notambourine.com/tom)
 
 ## Facts
 
