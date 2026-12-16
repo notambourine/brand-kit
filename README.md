@@ -24,6 +24,21 @@ Start with the [installation instructions](#install-the-kit) or see the
 | `logo/`               | The mark, the lockup, the icons, and the rasters cut from them.                                   |
 | `doctrine/`           | Client commitments and internal working practices. The site publishes edited versions.            |
 
+## Build a page with the kit
+
+Load `tokens.css` before `components.css`. Add `prose.css` for articles.
+
+| To build        | Start with                                                                                                                                                         |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Homepage        | [Hero](examples/hero.html) with the static lockup, a two-column introduction and one result. Insert the shipping board at the HTML comment when data is available. |
+| Project summary | [Engagement](examples/engagement.html). Copy the `.nt-result` figure by itself for a standalone comparison.                                                        |
+| Reading page    | [Prose](examples/prose.html). The `.nt-reading` wrapper sets the measure and type size. Tailwind projects can also use `text-reading`.                             |
+| Shipping board  | Add `.nt-board-intro` to the header above the heatmap. Keep the application's data and table markup.                                                               |
+
+The [visual guide](references/visual.md) explains how to use the components. The
+Storybook comparison at `/compare` includes design studies and a dated board
+snapshot. Neither ships in the npm package.
+
 ## Tokens and examples
 
 `tokens/*.tokens.json` is the source for every value. `npm run build:tokens`
