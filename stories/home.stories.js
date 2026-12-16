@@ -1,4 +1,5 @@
 import "./home.css";
+import { sitePreview } from "./site.js";
 
 export default {
   title: "Exploration/Home",
@@ -86,6 +87,11 @@ function page(direction, hero, sections) {
     </footer>
   </div>`;
 }
+
+export const Site = {
+  render: () =>
+    sitePreview({ category, heading, intro, services, contact, result }),
+};
 
 export const Editorial = {
   render: () =>

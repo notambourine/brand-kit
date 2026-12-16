@@ -83,6 +83,11 @@
         max-width: 390px;
         outline: 1px solid GrayText;
       }
+      select {
+        font: inherit;
+        padding: 0.4rem;
+        border-radius: 0.3rem;
+      }
       @media (max-width: 620px) {
         nav {
           padding: 0.5rem;
@@ -105,7 +110,7 @@
           ><input type="radio" name="page" value="current" />Current kit</label
         >
         <label
-          ><input type="radio" name="page" value="editorial" checked />A ·
+          ><input type="radio" name="page" value="editorial" />A ·
           Editorial</label
         >
         <label
@@ -114,7 +119,17 @@
         <label
           ><input type="radio" name="page" value="letter" />C · Letter</label
         >
+        <label
+          ><input type="radio" name="page" value="site" checked />B ·
+          Site</label
+        >
       </fieldset>
+      <select aria-label="Site page" id="screen">
+        <option value="home">Homepage</option>
+        <option value="velocity">Shipping board</option>
+        <option value="beliefs">What we believe</option>
+        <option value="culture">How we work</option>
+      </select>
       <section aria-label="Preview settings">
         <label><input type="checkbox" id="phone" />Phone</label>
         <label><input type="checkbox" id="light" />Light</label>
@@ -126,6 +141,9 @@
     <iframe title="Homepage preview"></iframe>
     <script>
       const params = new URLSearchParams(location.search);
+      const surface = document.querySelector("#screen");
+      surface.value = params.get("view") || "home";
+      if (!surface.value) surface.value = "home";
       const frame = document.querySelector("iframe");
       const phone = document.querySelector("#phone");
       const light = document.querySelector("#light");
@@ -138,6 +156,11 @@
       function preview() {
         const page = document.querySelector("[name=page]:checked").value;
         const state = new URLSearchParams({ page });
+        surface.hidden = page !== "site";
+        if (!surface.hidden) state.set("view", surface.value);
+        document.querySelector('a[target="_blank"]').href =
+          "https://notambourine.com/" +
+          (surface.hidden || surface.value === "home" ? "" : surface.value);
         if (phone.checked) state.set("phone", "1");
         if (light.checked) state.set("light", "1");
         history.replaceState(null, "", "?" + state);
@@ -147,7 +170,10 @@
           "/iframe.html?viewMode=story&id=" +
           story +
           "&globals=theme:" +
-          (light.checked ? "light" : "dark");
+          (light.checked ? "light" : "dark") +
+          (surface.hidden
+            ? ""
+            : "&screen=" + surface.value + (phone.checked ? "&phone=1" : ""));
         if (frame.getAttribute("src") !== url) frame.src = url;
       }
       document.querySelector("nav").addEventListener("change", preview);

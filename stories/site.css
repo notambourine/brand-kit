@@ -1,0 +1,190 @@
+.site-preview {
+  background: var(--bg);
+  color: var(--fg2);
+}
+
+.site-preview main {
+  width: min(var(--page-max), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+  padding-block: var(--sp-8) var(--sp-16);
+}
+.site-preview .nt-footer__groups {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+}
+.site-preview .nt-footer a {
+  overflow-wrap: anywhere;
+}
+.site-preview .nt-header img,
+.site-preview .nt-footer img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.site-home h1 img {
+  display: block;
+  width: min(85%, 39rem);
+  height: auto;
+  margin: 0 auto var(--sp-8);
+}
+.site-heat {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.site-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-6);
+  color: var(--fg3);
+  font-size: var(--fs-caption);
+  font-variant-numeric: tabular-nums;
+  margin-top: var(--sp-4);
+}
+.site-strip a:last-child:not(:first-child) {
+  color: inherit;
+}
+.site-split {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  margin-block: var(--sp-10);
+}
+.site-split h2 {
+  font-size: clamp(2rem, 4vw, var(--fs-h1));
+  margin-block: var(--sp-3) var(--sp-4);
+}
+.site-split section p:not(.eyebrow) {
+  font-size: var(--fs-small);
+  margin-top: var(--sp-3);
+}
+.site-split section .nt-btn {
+  margin-top: var(--sp-6);
+}
+.site-split aside {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+.site-split .study-result {
+  margin: var(--sp-3) 0 var(--sp-4);
+}
+.site-split figcaption {
+  font: var(--fw-bold) var(--fs-h3)/1.2 var(--font-display);
+}
+.site-split dl {
+  gap: var(--sp-4) var(--sp-6);
+}
+.site-split dd {
+  font-size: clamp(1.4rem, 2.25vw, 1.7rem);
+}
+.site-split dt,
+.site-split .study-note {
+  font-size: var(--fs-caption);
+  color: var(--fg3);
+}
+.site-split summary {
+  cursor: pointer;
+  color: var(--fg1);
+}
+.site-split details p {
+  margin-top: var(--sp-3);
+}
+.site-preview .site-doc {
+  width: min(100% - 2 * var(--gutter), 40rem);
+  padding-top: var(--sp-16);
+  font-size: 0.9375rem;
+}
+.site-doc .nt-btn {
+  margin-top: var(--sp-8);
+}
+.site-board h1 {
+  margin-block: var(--sp-3) var(--sp-4);
+}
+.site-board h2 {
+  margin-block: var(--sp-8) var(--sp-4);
+  font-size: var(--fs-h4);
+}
+.site-board p:not(.eyebrow) {
+  max-width: 68ch;
+  margin-top: var(--sp-3);
+  font-size: var(--fs-small);
+}
+.site-board ul {
+  padding: 0;
+  list-style: none;
+  margin-bottom: var(--sp-8);
+}
+.site-board li {
+  padding-block: var(--sp-2);
+  border-bottom: 1px solid var(--line-soft);
+}
+.site-board time {
+  color: var(--fg3);
+  margin-right: var(--sp-4);
+}
+.site-scroll {
+  overflow-x: auto;
+  margin-top: var(--sp-8);
+}
+.site-scroll table {
+  width: 100%;
+  font-size: var(--fs-small);
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.site-scroll th,
+.site-scroll td {
+  padding: var(--sp-3);
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+.site-scroll th:first-child {
+  text-align: left;
+  position: sticky;
+  left: 0;
+  background: var(--bg);
+}
+.site-scroll th {
+  font-weight: var(--fw-medium);
+}
+.site-scroll tbody tr:nth-child(-n + 2) > * {
+  background: var(--bg-card);
+  color: var(--fg1);
+}
+@media (max-width: 800px) {
+  .site-split {
+    grid-template-columns: minmax(0, 1fr);
+    margin-block: var(--sp-8);
+  }
+  .site-strip {
+    text-align: center;
+    gap: var(--sp-1) var(--sp-4);
+  }
+  .site-home h1 img {
+    width: 95%;
+  }
+  .site-preview .nt-header__links {
+    column-gap: var(--sp-3);
+    justify-content: center;
+  }
+  .site-preview .nt-header {
+    column-gap: var(--sp-2);
+  }
+  .site-preview .nt-header img {
+    width: min(38vw, 154px);
+  }
+  .site-scroll th,
+  .site-scroll td {
+    padding: var(--sp-2);
+    font-size: var(--fs-caption);
+  }
+  .site-scroll th:first-child {
+    white-space: normal;
+    min-width: 7rem;
+  }
+}
