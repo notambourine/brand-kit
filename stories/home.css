@@ -103,7 +103,7 @@
   color: var(--accent-text);
 }
 .study details[open] summary::after {
-  content: "−";
+  content: "-";
 }
 .study summary:focus-visible {
   outline: 2px solid var(--accent-text);
