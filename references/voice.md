@@ -5,8 +5,22 @@ we work). Run `/nt-voice:human-voice` on anything clients or strangers see.
 
 ## Golden set
 
-Pick and combine these lines; write new copy in their register. The site owns
-where each one lives.
+### Headline options
+
+Use one at a time. The site decides which headline goes where.
+
+- `A little more engineering behind your ambitions.`
+- `We build software for people building companies.`
+- `A small engineering firm for people building big things.`
+- `A small company in the business of helping other companies grow.`
+- `A small engineering firm for growing businesses.`
+
+For new copy, picture someone who already knows what they want to build.
+"A little more" gives their team credit for the work already underway. In
+"We build software for people building companies," the repeated verb tells you
+what each of us brings to the job.
+
+### Supporting copy
 
 - `NoTambourine · a boutique AI-native engineering agency`, or under the
   wordmark the eyebrow `Boutique AI-native engineering agency`
