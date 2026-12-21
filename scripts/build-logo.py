@@ -5,9 +5,13 @@
 
 The mark path below and the wordmark parameters are the only hand-authored
 brand geometry. Every SVG and every raster under logo/ is derived from them, so
-a change here is the one edit that moves the logo everywhere downstream.
+a change here is the one edit that moves the logo everywhere downstream. The
+wordmark is traced from fonts/nunito-latin-var.woff2, the face the stylesheets
+load, so the two cannot drift.
 
-Needs `rsvg-convert` on PATH for the raster half; it ships in librsvg.
+The raster half needs `rsvg-convert` on PATH. It ships in librsvg:
+`brew install librsvg` on macOS or Linux, the GTK runtime on Windows. The
+vector half runs without it.
 """
 
 import base64
