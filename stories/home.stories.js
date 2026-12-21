@@ -12,7 +12,7 @@ const contact = `<a class="nt-btn nt-btn--primary nt-btn--lg" href="${site}/tom"
 const category = '<p class="eyebrow">Boutique AI-native engineering agency</p>';
 const heading = "We build software for people building companies.";
 const intro =
-  "We're a small group of senior engineers who join your team for as long as you need us.";
+  "We're a small group of senior engineers who join your team for as long as you need us. We use AI throughout the job, so one experienced engineer can take on more of it.";
 const services =
   "Platform migrations, redesigns, site speed and ongoing engineering.";
 
@@ -33,18 +33,18 @@ function work(showMetrics = true) {
       <summary>Moving an online store to a new platform</summary>
       <p>An ecommerce retailer launched a redesigned store in September. Three out of four visits came from phones. We looked at how often those visitors added something to their cart and how often they bought it.</p>
       ${showMetrics ? result : ""}
-      <p class="study-note">Paid shopping spend roughly doubled in week two, so the redesign alone can't explain the change in orders.</p>
+      <p class="study-note">Paid shopping spend roughly doubled in week two, so we can't say how much of the change came from the redesign.</p>
     </details>
     <details>
       <summary>Making the cart faster on phones</summary>
-      <p>After the release, the largest element in the cart appeared three seconds sooner on mobile. Across the pages we tested, phones downloaded 48 MB, down from 206 MB.</p>
+      <p>After the release, the cart's main content appeared three seconds sooner on mobile. The mobile pages we tested went from a combined 206 MB to 48 MB.</p>
       <figure class="study-result">
-        <figcaption>Cart Largest Contentful Paint</figcaption>
+        <figcaption>Time until the cart's main content appears</figcaption>
         <dl>
           <div><dt>Mobile</dt><dd>9.2 s <span>→</span> 6.2 s</dd></div>
           <div><dt>Desktop</dt><dd>2.0 s <span>→</span> 1.1 s</dd></div>
         </dl>
-        <p class="study-note">Lighthouse · Before and after the 30 September 2026 release.</p>
+        <p class="study-note">Lighthouse, Largest Contentful Paint · Before and after the 30 September 2026 release.</p>
       </figure>
     </details>
   </div>
@@ -54,8 +54,8 @@ function work(showMetrics = true) {
 const approach = `<section id="approach" class="study-section">
   <h2>How we get started</h2>
   <div>
-    <p>By the time someone introduces us, you've usually got a pretty good idea of what needs doing. We're happy to pick up where you are.</p>
-    <p>We'll get into the code, talk to the people who use it and pick a piece of the work we can put in front of you soon. That's usually when we start asking better questions.</p>
+    <p>We start with the project you already have in mind.</p>
+    <p>We read the code, talk to the people who use it and get a small change into production early. That shows us how your reviews and releases work.</p>
     <a href="${site}/culture" target="_blank" rel="noopener">How we work</a>
   </div>
 </section>`;
@@ -75,7 +75,7 @@ function page(direction, hero, sections) {
       <section class="study-section" id="about">
         <h2>The people you meet do the work.</h2>
         <div>
-          <p>We like having the engineer who recommended the migration there when it goes live. AI has changed how much work one experienced engineer can take on. We've built the firm around that.</p>
+          <p>Our engineers lead the work and deal with you directly. We do most of it in writing, in the places your team already uses.</p>
           <a href="${site}/velocity" target="_blank" rel="noopener">See what we've shipped</a>
         </div>
       </section>
