@@ -67,8 +67,9 @@ section:is(.dusk, .lead, .divider):not(.theme-light, .pink, .mint) {
   --accent-text: var(--accent-fg, #F5A6BB);
 }
 
-/* Ink on full color. The gradient only runs lighter than the brand color or a
-   touch deeper, because ink has to stay readable at both ends. */
+/* Ink on full color. The bright end turns the hue instead of mixing in a pale
+   tint, which reads as washed out. The deep end stops early, so ink stays
+   readable. */
 section:is(.pink, .mint) {
   --nt-lockup-url: var(--nt-lockup-ink-url);
   --nt-mark-faint-url: var(--nt-mark-faint-ink-url);
@@ -91,14 +92,14 @@ section:is(.pink, .mint) {
 section.pink {
   --bg: var(--nt-pink, #E75A7C);
   --ground:
-    radial-gradient(90% 120% at 0% 0%, color-mix(in srgb, var(--nt-pink-soft, #FBE3EA) 62%, var(--bg)), transparent),
+    radial-gradient(100% 130% at 0% 0%, oklch(from var(--bg) calc(l + 0.05) calc(c + 0.03) calc(h + 9)), transparent),
     radial-gradient(80% 110% at 100% 100%, color-mix(in srgb, var(--nt-pink-deep, #A83758) 30%, var(--bg)), transparent),
     var(--bg);
 }
 section.mint {
   --bg: var(--nt-mint, #58C9B9);
   --ground:
-    radial-gradient(90% 120% at 0% 0%, color-mix(in srgb, var(--nt-mint-soft, #DCF3EF) 72%, var(--bg)), transparent),
+    radial-gradient(100% 130% at 0% 0%, oklch(from var(--bg) calc(l + 0.06) calc(c + 0.03) calc(h - 7)), transparent),
     radial-gradient(80% 110% at 100% 100%, color-mix(in srgb, var(--nt-mint-deep, #1B6F62) 38%, var(--bg)), transparent),
     var(--bg);
 }
