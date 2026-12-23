@@ -129,7 +129,7 @@ section > p { max-width: 12em; font-size: 28px; font-weight: 600; line-height: 1
 
 [name] took out 60 lines for every one added.
 
-<div class="ui win"><div class="top"><i></i><i></i><i></i><span>Merged</span></div><div class="in"><h3>Remove the old cart</h3><p class="diff"><b>−4,210</b><span>+70</span></p><div class="cut"><i></i><i></i></div></div></div>
+<div class="ui win"><div class="top"><i></i><i></i><i></i><span>Merged</span></div><div class="in"><h3>Remove the old cart</h3><p class="diff"><b>-4,210</b><span>+70</span></p><div class="cut"><i></i><i></i></div></div></div>
 
 ---
 
