@@ -206,6 +206,41 @@ section.quote blockquote > p:last-child:not(:first-child):has(> em:only-child) {
   color: var(--fg3, #8A8A92);
 }
 
+/* `<!-- _class: loud -->` - a celebration slide: type at poster size over a cropped
+   mark. Add `pink` or `mint` for a full-color ground, and `lead`, `stats`, or
+   `quote` for the shape. A ground remaps the tokens rather than each rule, so
+   everything on the slide turns ink with it, the lockup included. */
+section.loud {
+  --loud-mark: var(--nt-mark-url, none);
+  justify-content: center;
+  background:
+    linear-gradient(color-mix(in srgb, var(--bg, #0B0B0C) 85%, transparent) 0 0),
+    var(--loud-mark) right -130px top -100px / 470px no-repeat,
+    var(--bg, #0B0B0C);
+}
+section.loud:is(.pink, .mint) {
+  --loud-mark: var(--nt-mark-ink-url, none);
+  --nt-lockup-url: var(--nt-lockup-ink-url);
+  --fg1: var(--fg-on-pink, #000000);
+  --fg2: var(--fg-on-pink, #000000);
+  --fg3: var(--fg-on-pink, #000000);
+  --accent: var(--fg-on-pink, #000000);
+  --accent-text: var(--fg-on-pink, #000000);
+}
+section.loud.pink { --bg: var(--nt-pink, #E75A7C); }
+section.loud.mint { --bg: var(--nt-mint, #58C9B9); }
+section.loud:is(.pink, .mint)::before { opacity: 1; }
+section.loud :is(h1, h2) { font-size: 3.6em; line-height: 1; letter-spacing: -0.035em; }
+section.loud.lead h1 { font-size: 5em; }
+section.loud .eyebrow { font-size: 0.9em; }
+/* Out of flow, so a source note cannot pull the centered content off center. */
+section.loud:not(.lead) > p.eyebrow ~ p.eyebrow {
+  position: absolute;
+  left: 56px;
+  bottom: 64px;
+  font-size: 0.7em;
+}
+
 /* `<!-- _class: split -->` - the list runs in two columns, so a slide can carry
    six short bullets instead of clipping at four.
 
@@ -252,6 +287,14 @@ section.stats li > strong:first-child {
 }
 /* Marp renders a newline as `<br>`; after a block-level number it is a blank line. */
 section.stats li > strong:first-child + br { display: none; }
+
+/* On a loud slide the figures are the artwork, so they lose the cards. */
+section.loud.stats ul { display: flex; gap: 2.6em; margin-top: 0.7em; }
+section.loud.stats li { max-width: 14em; padding: 0; background: none; border: 0; font-size: 0.9em; }
+section.loud.stats li > strong:first-child { font-size: 4.6em; font-weight: var(--fw-black, 800); line-height: 1; letter-spacing: -0.04em; margin-bottom: 0; }
+section.loud.quote { align-items: flex-start; text-align: left; }
+section.loud.quote blockquote { font-size: 2.3em; font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; }
+section.loud.quote blockquote > p:last-child:not(:first-child):has(> em:only-child) { font-weight: 400; letter-spacing: 0; }
 
 /* `<!-- _class: summary -->` - the takeaways as numbered cards, two across.
    A link ending an item is its slide reference, pinned to the card's foot. */

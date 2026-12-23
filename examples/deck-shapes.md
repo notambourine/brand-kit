@@ -247,6 +247,54 @@ The cart's main content appears in 6.2 s on mobile, down from 9.2 s. It is still
 
 ---
 
+<!-- _class: loud lead pink -->
+
+<p class="eyebrow">Loud cover / class loud lead pink</p>
+
+# a year, _wrapped_
+
+<p class="eyebrow">Internal and celebration decks only</p>
+
+---
+
+<!-- _class: loud stats -->
+
+<p class="eyebrow">Loud stats / class loud stats</p>
+
+## the pages got _lighter_
+
+Three figures, set as the artwork.
+
+- **77%**
+  less data downloaded
+- **10**
+  of 12 audited pages got faster
+- **0**
+  layout shift
+
+<p class="eyebrow">Lighthouse mobile, before and after 30 September 2026</p>
+
+---
+
+<!-- _class: loud stats mint -->
+
+<p class="eyebrow">Loud mint / class loud stats mint</p>
+
+## one figure, _one_ joke
+
+- **12**
+  pages audited, and we have a favorite
+
+---
+
+<!-- _class: loud quote pink -->
+
+> Product pages feel quick now. The cart is the one we still hear about.
+>
+> _Head of ecommerce_
+
+---
+
 ![bg right:40% contain](../logo/export/mark-1024.png)
 
 <p class="eyebrow">Visual / no class</p>

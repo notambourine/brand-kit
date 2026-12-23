@@ -14,6 +14,10 @@ links and headline emphasis. That is why a screen gets one pink button. Mint
 covers supporting icons, structure and status. `--danger` is for errors only,
 always with text and an icon so the message doesn't depend on color.
 
+The one exception is a `loud` slide, where pink or mint fills the ground and all
+type and artwork turn ink. It belongs to [celebration decks](decks.md#shapes),
+never to a page, a product or a client report.
+
 Links in prose need an underline, because pink and body grey have similar
 luminance. Show selection by inverting to `--fg1`: pressed chips, checked boxes
 and the current navigation link.
@@ -37,7 +41,9 @@ to action, chat bubbles and cookie banners.
 - Icons are Lucide SVGs with rounded caps and a 1.75px stroke: 20px in
   navigation and buttons, 24px in features, 16px in inputs. Keep emoji and icon
   fonts out of the interface.
-- Never redraw the logo. The [README](../README.md) says which file to use.
+- Never redraw the logo. The [README](../README.md) says which file to use. The
+  mark can run oversized off the top right corner as background artwork, faded
+  into the ground and in one color. The lockup is never cropped.
   `--font-wordmark` belongs to the lockup, never to headings.
 - Body text uses `--font-body` and controls use `--font-accent`, both JetBrains
   Mono. `--fs-reading` is for long articles; controls and data tables stay

@@ -105,11 +105,16 @@ client's deck names the client and the tools they run on. Separate slides with
 | Bars    | `bars`    | One measure ranks categories.                              | A table of at most eight rows whose last column is the measure, left-aligned. Order rows from the largest.                                          |
 | Line    | `line`    | A trend runs over several series or more than six points.  | A table: the first column is the x axis and each later column a series, at most four. A bold header picks the accent series.                        |
 | Quote   | `quote`   | The client's own words make the point.                     | One blockquote; an italic last line is the attribution.                                                                                             |
+| Loud    | `loud`    | An internal deck celebrates people or a year.              | Add `pink` or `mint` for a full-color ground, and `lead`, `stats` or `quote` for the shape. Keep it to about four words and three figures.          |
 | Visual  | none      | An image supports a point without being the point.         | `![bg right:40% contain](path)` beside an eyebrow and H2.                                                                                           |
 | Figure  | none      | A small image needs a caption.                             | An image alone in its paragraph; an italic line captions.                                                                                           |
 | Shot    | `shot`    | One screenshot is the evidence.                            | One screenshot alone in its paragraph, scaled to fill the slide uncropped; an italic line captions.                                                 |
 | Compare | `compare` | Two screenshots differ in a way worth seeing.              | Two bullets, each an image then its label on the next line.                                                                                         |
 | Close   | none      | The deck ends on an agreed next step.                      | The direction, broad to narrow: the focus and its evidence, the size of the effort, how the work gets chosen.                                       |
+
+`loud` is for internal and celebration decks: a team recap, an award, an
+anniversary. Never use it in a client report, where full color would compete
+with the findings. Alternate pink, mint and dark so no two neighbors match.
 
 In any table, a `---:` column right-aligns its figures, and a long first cell
 wraps unless the slide is `dense`. Two sets of inline marks work in a cell or a

@@ -167,10 +167,10 @@ def build_css(marks):
         "",
         "   Data URIs, so a deck theme, a print stylesheet, and an",
         "   offline .html snapshot all reach the artwork with no",
-        "   origin to fetch from. The pink is baked in: a background",
-        "   image cannot read `currentColor`, so a surface that needs",
-        "   the mono artwork links logo/*-white.svg or logo/*-ink.svg",
-        "   instead.",
+        "   origin to fetch from. The color is baked in: a background",
+        "   image cannot read `currentColor`, so the ink pair is its",
+        "   own set, for pink and mint grounds. A surface that needs",
+        "   white links logo/*-white.svg instead.",
         "   ========================================================= */",
         "",
         ":root {",
@@ -203,6 +203,7 @@ def build_svgs():
     mx, my, mside = square(mono_bounds, FILL_BARE)
     mono_view = (mx, my, mside, mside)
 
+    css_marks = []
     for suffix, fill in (("", PINK), ("-white", WHITE), ("-ink", INK)):
         mark = svg(MARK, bare_view, fill, "Tambourine mark.")
         lockup = svg(
@@ -217,9 +218,10 @@ def build_svgs():
             " square. The short form of the lockup: avatar, favicon, app tile.",
         ))
         write(f"lockup{suffix}.svg", lockup)
-        # The pink pair is the only one a data URI carries; see build_css.
-        if not suffix:
-            build_css((("mark", mark), ("lockup", lockup)))
+        # White has no data URI: no theme sets a ground that needs it.
+        if suffix != "-white":
+            css_marks += [(f"mark{suffix}", mark), (f"lockup{suffix}", lockup)]
+    build_css(css_marks)
 
     # Live-text twin: the only file an editor can retype. librsvg and resvg apply
     # letter-spacing differently than a browser and overrun this viewBox, so the
