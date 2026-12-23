@@ -40,16 +40,25 @@ work fits and how it will be chosen. Leave individual tasks for the discussion.
 ## Design each slide around its point
 
 Start from the claim, not the layout. Decide what would make it obvious from the
-back of the room (one huge figure, a bar split to scale, two screenshots, a
-sentence on its own), then build that. The [shapes](#shapes) are shortcuts for
-common cases. Use one when it shows the point best and compose the slide when
-none does.
+back of the room (a figure beside the one it beat, a bar split to scale, two
+screenshots, a sentence on its own), then build that. The [shapes](#shapes) are
+shortcuts for common cases. Use one when it shows the point best and compose the
+slide when none does.
 
 To compose, put a `<style scoped>` on the slide and write any layout you like in
 HTML and CSS. Take every color and font from a token (`var(--accent)`,
 `var(--bg-raised)`, `var(--font-display)`), so the deck still picks up brand
 corrections and the slide works on any ground. Leave the lockup, footer and page
 number in place. Most of the example slides are built this way.
+
+Never leave a big number alone. Put what it's measured against on the same
+slide, such as the earlier value, the target or the rest of the group, and draw
+the difference to scale when you can. A total with nothing beside it says
+little, however large you set it.
+
+When the subject is software, show the software. A price field, an order list or
+a chat thread drawn in markup explains more than a paragraph about it. Label it
+illustrative unless it is a real screen.
 
 Let the content vary the pace: a figure, then a chart, then a table, then a
 screenshot. The background stays put.
@@ -69,8 +78,8 @@ and `divider` marks the appendix. Nobody picks a color for those.
 
 Fill a slide with color only when a single number or sentence is the point, on
 about one slide in four, and never for a table, a chart or a method. A deck
-presented live, such as a recap or an award, can also use color to open each
-section.
+presented live, such as a recap or an award, can use color more often, including
+behind one simple comparison.
 
 On paper, pink marks the one figure, row or line that matters, and everything
 else stays grey. Sentences are Hanken Grotesk. Figures, axis labels and sources

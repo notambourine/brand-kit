@@ -149,7 +149,7 @@ section .eyebrow {
   margin: 0;
 }
 section > :is(h1, h2) { margin-bottom: 0.35em; }
-section:not(.lead, .divider, .close) > :is(h1, h2, p.eyebrow, .say) ~ p.eyebrow {
+section:not(.lead, .divider, .close) > :is(h1, h2, div, p.eyebrow, .say) ~ p.eyebrow {
   margin-top: auto;
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 11.5px;
