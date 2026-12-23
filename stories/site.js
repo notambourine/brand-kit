@@ -1,4 +1,4 @@
-import hero from "../examples/hero.html?raw";
+import homepage from "../examples/home.html?raw";
 import beliefs from "../doctrine/SOUL.md?raw";
 import culture from "../doctrine/CULTURE.md?raw";
 import board from "./shipping.json";
@@ -51,7 +51,7 @@ function heatmap() {
       ? "var(--fg1)"
       : value
         ? `color-mix(in srgb,var(--accent) ${shade}%, var(--bg))`
-        : "var(--bg-raised)";
+        : "var(--line)";
     return `<rect x="${Math.floor(i / 7) * 12}" y="${(i % 7) * 12}" width="10" height="10" rx="2" fill="${fill}"><title>${day} · ${value} commits</title></rect>`;
   });
   return `<svg class="site-heat" viewBox="0 0 ${Math.ceil(counts.length / 7) * 12 - 2} 82" role="img" aria-label="Daily commits from ${days[0].day} to ${date}. ${number(board.counts.commit.d30)} commits in the last 30 days.">${cells.join("")}</svg>`;
@@ -105,27 +105,39 @@ function footer(logo) {
   </footer>`;
 }
 
-function home() {
-  const activity = `${heatmap()}
-    <div class="nt-strip">
-      ${link("velocity", "Shipping board →")}
-      <span>${number(board.counts.merged.d7)} pull requests merged in 7 days</span>
-      <span>${number(board.counts.deploy.d30)} production deploys in 30 days</span>
-      ${snapshot}
-    </div>`;
-  return `<main>${hero
-    .replace("<!-- Shipping board -->", activity)
-    .replace(
-      /<a href="\/beliefs">[^<]+<\/a>/,
-      link("beliefs", "What we believe →"),
-    )}</main>`;
+function commitsAWeek(month) {
+  const days = board.heatmap.counts.filter((_, i) =>
+    new Date((board.heatmap.startDay + i) * 864e5)
+      .toISOString()
+      .startsWith(month),
+  );
+  return Math.round((days.reduce((a, b) => a + b, 0) / days.length) * 7);
+}
+
+function home(header, foot) {
+  const [april, november] = ["2026-04", "2026-11"].map(commitsAWeek);
+  const activity = `<section class="nt-band theme-light"><div class="nt-wrap">
+    <h2>We shipped on ${board.shipped.d30.days} of the past 30 days</h2>
+    <div class="nt-figures">
+      <div><b>${april}</b>commits a week in April</div>
+      <div><b>${november}</b>commits a week in November</div>
+    </div>
+    ${heatmap()}
+    <p class="nt-source">Commits a day over the past year. ${snapshot}</p>
+  </div></section>`;
+  return homepage
+    .replace("<!-- Header -->", () => header)
+    .replace(/<!-- Shipping board[^>]*-->/, () => activity)
+    .replace("<!-- Footer -->", () => foot)
+    .replace('href="/tom"', `href="${origin}/tom"`)
+    .replace(/<a href="\/beliefs">[^<]+<\/a>/, () => link("beliefs"));
 }
 
 function shipping(contact) {
   return `<main class="site-board">
     <header class="nt-board-intro">
     <p class="eyebrow">Shipping board</p>
-    <h1>How often we <em>ship</em>.</h1>
+    <h1>How often we ship</h1>
     <p>In the 30 days ending ${date}, we shipped on ${board.shipped.d30.days} days. The median time from opening a pull request to merging it was ${(board.mergeWait.d30 / 3600).toFixed(1)} h.</p>
     <p>${snapshot}</p></header>
     <h2>Commits per day, past year</h2>${heatmap()}
@@ -167,13 +179,15 @@ export function sitePreview(contact) {
     '<img src="/logo/lockup.svg" alt="NoTambourine home" width="465" height="136">',
     "nt-brand",
   );
-  return `<div class="site-preview">
-    <header class="nt-header">
-      ${view === "home" ? "" : logo}
+  const header = `<header class="nt-header">
+      ${logo}
       <nav class="nt-header__links" aria-label="Primary">${nav.map((key) => link(key)).join("")}</nav>
       <a class="nt-header__cta nt-btn nt-btn--secondary nt-btn--sm" href="${origin}/tom" target="_blank" rel="noopener">Book a call</a>
-    </header>
-    ${view === "velocity" ? shipping(contact) : nav.includes(view) ? reading(view, contact) : home()}
+    </header>`;
+  if (!nav.includes(view)) return home(header, footer(logo));
+  return `<div class="site-preview">
+    ${header}
+    ${view === "velocity" ? shipping(contact) : reading(view, contact)}
     ${footer(logo)}
   </div>`;
 }

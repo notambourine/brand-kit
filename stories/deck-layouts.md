@@ -2,7 +2,7 @@
 marp: true
 theme: nt
 paginate: true
-footer: Ecommerce retailer / Shape catalogue
+footer: Ecommerce retailer / Layouts
 ---
 
 <!-- _class: lead -->
@@ -23,18 +23,15 @@ Pick the layout that makes your point easiest to see.
 
 ## explain _what you measured_
 
-Say what changed and what you compared it with. Define a term here once: main content is Largest Contentful Paint (LCP).
+Say what changed and what you compared it with. Define a term here once: main
+content is Largest Contentful Paint (LCP).
 
 Put dates, sources and sample size alongside the introduction.
 
-- **Prepared by**
-  NoTambourine, October 2026
-- **Period**
-  25 August to 13 October 2026
-- **Source**
-  Lighthouse mobile, median of five runs
-- **Pages audited**
-  12, covering 80% of mobile visits
+- **Prepared by** NoTambourine, October 2026
+- **Period** 25 August to 13 October 2026
+- **Source** Lighthouse mobile, median of five runs
+- **Pages audited** 12, covering 80% of mobile visits
 
 ---
 
@@ -44,26 +41,25 @@ Put dates, sources and sample size alongside the introduction.
 
 ## _link_ each finding to its evidence
 
-1. the main content on mobile product pages appears 3.4 seconds sooner [Slide 4](#4)
-2. the cart is still the slowest page, and third-party scripts take 2.4 seconds [Slide 13](#13)
-3. in November we'll work on the cart [Slide 20](#20)
+1. **3.4 s** sooner to see the main content on mobile product pages
+   [Slide 4](#4)
+2. **6.2 s** for the cart, still the slowest page [Slide 13](#13)
+3. **2.4 s** of that is third-party scripts, where we'll start [Slide 23](#23)
 
 ---
 
-<!-- _class: stats opener -->
+<!-- _class: stats -->
 
-<p class="eyebrow">Opener / class stats opener</p>
+<p class="eyebrow">Opener / class stats</p>
 
 ## open with _what changed_
 
 Use one sentence to say what was compared.
 
-- **5.0 s**
-  until the main content appears on mobile product pages, down from 8.4 s
-- **77%**
-  less data downloaded, a combined 206 MB to 48 MB
-- **10**
-  of 12 audited pages got faster
+- **5.0 s** until the main content appears on mobile product pages, down from
+  8.4 s
+- **77%** less data downloaded, a combined 206 MB to 48 MB
+- **10** of 12 audited pages got faster
 
 <p class="eyebrow">Lighthouse mobile, before and after 30 September 2026</p>
 
@@ -81,7 +77,8 @@ Use one sentence to say what was compared.
 
 ## one claim and its _reason_
 
-The cart's main content appears in 6.2 s on mobile, down from 9.2 s. It is still the slowest audited page.
+The cart's main content appears in 6.2 s on mobile, down from 9.2 s. It is still
+the slowest audited page.
 
 <p class="eyebrow">Mobile cart, median of five runs</p>
 
@@ -93,12 +90,10 @@ The cart's main content appears in 6.2 s on mobile, down from 9.2 s. It is still
 
 ## show up to _four figures_ in a row
 
-- **77%**
-  less data downloaded, a combined 206 MB to 48 MB across audited pages
-- **5.0 s**
-  until the main content appears on mobile product pages, down from 8.4 s
-- **0**
-  layout shift on every audited page
+- **77%** less data downloaded, a combined 206 MB to 48 MB across audited pages
+- **5.0 s** until the main content appears on mobile product pages, down from
+  8.4 s
+- **0** layout shift on every audited page
 
 <p class="eyebrow">Lighthouse mobile, before and after 30 September 2026</p>
 
@@ -110,18 +105,13 @@ The cart's main content appears in 6.2 s on mobile, down from 9.2 s. It is still
 
 ## five or six figures wrap to _two_ rows
 
-- **77%**
-  less data downloaded, a combined 206 MB to 48 MB
-- **5.0 s**
-  until the product page's main content appears, <span class="down good">-40.5%</span> from 8.4 s
-- **0**
-  layout shift on every audited page
-- **10**
-  of 12 audited pages got faster
-- **8**
-  pages inside the 5.0 s budget
-- **4**
-  pages over budget, including the cart at 6.2 s
+- **77%** less data downloaded, a combined 206 MB to 48 MB
+- **5.0 s** until the product page's main content appears,
+  <span class="down good">-40.5%</span> from 8.4 s
+- **0** layout shift on every audited page
+- **10** of 12 audited pages got faster
+- **8** pages inside the 5.0 s budget
+- **4** pages over budget, including the cart at 6.2 s
 
 <p class="eyebrow">Lighthouse mobile, before and after 30 September 2026</p>
 
@@ -247,7 +237,50 @@ The cart's main content appears in 6.2 s on mobile, down from 9.2 s. It is still
 
 ---
 
-![bg right:40% contain](../logo/export/mark-1024.png)
+<!-- _class: pink -->
+
+<p class="eyebrow">Full color / class pink</p>
+
+# a year, _wrapped_
+
+<p class="eyebrow">December 2026</p>
+
+---
+
+<!-- _class: stats mint -->
+
+<p class="eyebrow">Full color / class stats mint</p>
+
+## the pages got _lighter_
+
+- **77%** less data downloaded
+- **10** of 12 audited pages got faster
+
+---
+
+<style scoped>
+.gap { display: flex; align-items: flex-end; gap: 3px; height: 230px; margin-top: 16px; }
+.gap div { flex: 1; box-sizing: border-box; padding: 12px 14px; background: var(--bg-raised); font-size: 14px; }
+.gap b { display: block; font-family: var(--font-display); font-size: 34px; line-height: 1.1; color: var(--fg1); }
+.gap .last { background: var(--accent); color: var(--fg-on-pink); }
+.gap .last b { color: inherit; }
+</style>
+
+<p class="eyebrow">Composed / a scoped style built from tokens</p>
+
+## no shape fits, so _draw the point_
+
+<div class="gap">
+<div style="height: 81%"><b>5.0 s</b>Product</div>
+<div style="height: 74%"><b>4.6 s</b>Home</div>
+<div class="last" style="height: 100%"><b>6.2 s</b>Cart</div>
+</div>
+
+<p class="eyebrow">Time until the main content appears on mobile, 13 October 2026</p>
+
+---
+
+![bg right:40% contain](/logo/export/mark-1024.png)
 
 <p class="eyebrow">Visual / no class</p>
 
@@ -261,7 +294,7 @@ A change that adds page weight past the budget fails before it ships.
 
 ## a small image and its _caption_
 
-![w:420](../logo/export/lockup-1024.png)
+![w:420](/logo/export/lockup-1024.png)
 
 _A failing check on a change that adds 400 KB._
 
@@ -273,7 +306,7 @@ _A failing check on a change that adds 400 KB._
 
 ## one screenshot is the _evidence_
 
-![The budget check](../logo/export/lockup-2048.png)
+![The budget check](/logo/export/lockup-2048.png)
 
 _The same check, as the reviewer sees it._
 
@@ -285,19 +318,16 @@ _The same check, as the reviewer sees it._
 
 ## two screenshots, _side_ by side
 
-- ![The budget check on desktop](../logo/export/lockup-1024.png)
-  Desktop
-- ![The budget check on a phone](../logo/export/monogram-1024.png)
-  Phone
+- ![The budget check on desktop](/logo/export/lockup-1024.png) Desktop
+- ![The budget check on a phone](/logo/export/monogram-1024.png) Phone
 
 <p class="eyebrow">Captured 15 October 2026</p>
 
 ---
 
-<p class="eyebrow">Close / no class</p>
+<!-- _class: close -->
 
 ## explain _where to start_ and why
 
-1. The cart is the slowest page we tested, and it comes just before customers pay.
-2. We have room for three or four changes in the November release.
-3. We'll choose them together, starting with third-party scripts.
+The cart is the slowest page we tested, and it comes just before customers pay.
+We have room for three or four changes in the November release.

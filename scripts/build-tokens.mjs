@@ -128,7 +128,7 @@ StyleDictionary.registerFormat({
         dictionary,
         byPath,
         groups.filter((g) => g !== LIGHT),
-        ":root",
+        ":root, .theme-dark",
       ),
       block(dictionary, byPath, [LIGHT], ".theme-light"),
     ].join("\n");
