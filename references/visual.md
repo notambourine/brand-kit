@@ -5,18 +5,17 @@ it can't make for you.
 
 ## Color
 
-Start with the dark theme. Light is for print, press pages and occasional
-emails, with paper for cards and rose-black for headings. Avoid pure white and
-pure black in both.
+Pages and decks open and close on black, with paper between. Products and tools
+can stay dark throughout. Avoid pure white and pure black in both.
 
 Pink means "act here" or "look here", so it stays the only accent: actions,
-links and headline emphasis. That is why a screen gets one pink button. Mint
-covers supporting icons, structure and status. `--danger` is for errors only,
-always with text and an icon so the message doesn't depend on color.
+links and the figure that matters. That is why a screen gets one pink button.
+Mint covers supporting icons, structure and status. `--danger` is for errors
+only, always with text and an icon so the message doesn't depend on color.
 
-Slides are the exception: a [slide](decks.md#keep-the-background-steady) that is
-one number or sentence can fill with pink or mint, and everything on it turns
-ink. Pages and products keep the single accent.
+Full color is the exception: a [slide](decks.md#keep-the-background-steady) that
+is one number or sentence can fill with pink or mint, and a homepage can give
+its best result a mint section. Everything on it turns ink.
 
 Links in prose need an underline, because pink and body grey have similar
 luminance. Show selection by inverting to `--fg1`: pressed chips, checked boxes
@@ -36,9 +35,9 @@ to action, chat bubbles and cookie banners.
 ## Artwork and type
 
 - Artwork is flat, geometric and two-color. Ask for real assets if you need
-  them. Avoid stock photos, generated images and hand-drawn textures. On a page
-  the only gradient is a single radial halo behind a hero lockup; slides take
-  theirs from the cover, break and close.
+  them. Avoid stock photos, generated images and hand-drawn textures. The only
+  gradient is the light behind the tambourine, on a page's cover sections and a
+  deck's cover, break and close.
 - Icons are Lucide SVGs with rounded caps and a 1.75px stroke: 20px in
   navigation and buttons, 24px in features, 16px in inputs. Keep emoji and icon
   fonts out of the interface.
@@ -46,11 +45,9 @@ to action, chat bubbles and cookie banners.
   mark can run oversized off the top right corner as background artwork, faded
   into the ground and in one color. The lockup is never cropped.
   `--font-wordmark` belongs to the lockup, never to headings.
-- Body text uses `--font-body` and controls use `--font-accent`, both JetBrains
-  Mono. `--fs-reading` is for long articles; controls and data tables stay
-  compact.
-- The drawn pink italic is for a word that deserves extra attention. A headline
-  can stand without it.
+- Sentences, headings and controls are Hanken Grotesk. JetBrains Mono is for
+  data: figures in tables, chart labels, sources, badges and code.
+- A headline needs no colored or italic word. Its size does the work.
 
 ## Layout
 
@@ -66,19 +63,22 @@ to action, chat bubbles and cookie banners.
 
 ## Homepage and results
 
-Start with the [homepage example](../examples/hero.html). The static lockup is
-the H1, so the home header omits it. Every other page has it in the header.
+Start with the [homepage example](../examples/home.html).
 
-- In `.nt-intro`, the left column holds the headline and large primary action,
-  and the right shows one engagement. On a phone the introduction comes first.
-- If shipping data is available, put the heatmap and its `.nt-strip` between the
-  lockup and the introduction. Hide both until the data arrives.
-- Use [an engagement](../examples/engagement.html) to put a result in context,
-  or `.nt-result` alone when the page already explains the project. Keep the
-  comparison and source visible and put supporting detail in the disclosure.
+- `.nt-cover` opens and closes the page: black, with the light and the cropped
+  tambourine. Give it `.theme-dark` and put the header or footer inside. The
+  headline leads and the lockup sits in the header.
+- `.nt-band` holds each section between them, on paper with `.theme-light`.
+- `.nt-band--win` fills one section with mint for the page's best result. Use it
+  once, with the caveat and source beside the figure.
+- Draw a comparison to scale with `.nt-track`, and set other figures large with
+  `.nt-figures`. End with a `.nt-source` naming the metric, tool and dates.
+- Add the shipping band only when its data arrives.
+- Use [an engagement](../examples/engagement.html) to put a result in context on
+  other pages, or `.nt-result` alone when the page already explains the project.
   Follow the [case study rules](case-studies/README.md).
-- Name each metric and put the earlier value first. The arrow is decorative, so
-  include "to" for screen readers.
+- Name each metric and put the earlier value first. The arrow in `.nt-result` is
+  decorative, so include "to" for screen readers.
 - The shipping board keeps its own table, trend indicators and activity list.
   `.nt-board-intro` applies only to the heading and copy above the heatmap.
 

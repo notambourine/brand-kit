@@ -1,7 +1,10 @@
 # Deck guidance
 
-Start with the [sample deck](../examples/deck.md). The
-[layout catalogue](../examples/deck-shapes.md) shows each slide type.
+Start from the example closest to your deck: a
+[client review](../examples/deck.md) led by data, a
+[proposal](../examples/deck-proposal.md) led by words, or a
+[live recap](../examples/deck-recap.md) that runs on color. They share a look,
+not an outline. Storybook shows every slide type under Decks.
 
 ## Bring the lab report
 
@@ -46,7 +49,7 @@ To compose, put a `<style scoped>` on the slide and write any layout you like in
 HTML and CSS. Take every color and font from a token (`var(--accent)`,
 `var(--bg-raised)`, `var(--font-display)`), so the deck still picks up brand
 corrections and the slide works on any ground. Leave the lockup, footer and page
-number in place. Most of the sample deck is built this way.
+number in place. Most of the example slides are built this way.
 
 Let the content vary the pace: a figure, then a chart, then a table, then a
 screenshot. The background stays put.
@@ -151,9 +154,9 @@ client's deck names the client and the tools they run on. Separate slides with
 | Statement | none      | A paragraph is the whole slide, such as the method.        | `<p class="say">` with the facts in `<b>`.                                                                                                          |
 | Close     | `close`   | The deck ends on an agreed next step.                      | H2 with the direction, then why, how much fits and how the work gets chosen.                                                                        |
 
-In any table, a `---:` column right-aligns its figures, and a long first cell
-wraps unless the slide is `dense`. Two sets of inline marks work in a cell or a
-stat label:
+In any table, a `---:` column right-aligns its figures and sets them in mono,
+and a long first cell wraps unless the slide is `dense`. Two sets of inline
+marks work in a cell or a stat label:
 
 - Change: `<span class="up">+29.8%</span>`, `down`, or `flat`. Up is good and
   down is bad; add `good` or `bad` where the metric runs the other way
