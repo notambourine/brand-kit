@@ -265,6 +265,8 @@ select.nt-input { cursor: pointer; }
     var(--bg);
 }
 .nt-cover .nt-header { border: 0; }
+/* The light sits behind the menu, where secondary grey falls short on a phone. */
+.nt-cover .nt-header__links a { color: var(--fg1); }
 .nt-cover > .nt-wrap { padding-block: clamp(5rem, 11vw, 9.5rem) clamp(4rem, 8vw, 7rem); }
 .nt-cover :is(h1, h2) { max-width: 10.5em; font-weight: var(--fw-black); line-height: 0.95; letter-spacing: -0.05em; }
 .nt-cover h1 { font-size: clamp(2.9rem, 7.2vw, 5.9rem); }

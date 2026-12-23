@@ -71,8 +71,9 @@ Start with the [homepage example](../examples/home.html).
 - `.nt-band` holds each section between them, on paper with `.theme-light`.
 - `.nt-band--win` fills one section with mint for the page's best result. Use it
   once, with the caveat and source beside the figure.
-- Draw a comparison to scale with `.nt-track`, and set other figures large with
-  `.nt-figures`. End with a `.nt-source` naming the metric, tool and dates.
+- Draw a comparison to scale with `.nt-track`, or set both figures large with
+  `.nt-figures`, the earlier one first. Never show a big number alone. End with
+  a `.nt-source` naming the metric, tool and dates.
 - Add the shipping band only when its data arrives.
 - Use [an engagement](../examples/engagement.html) to put a result in context on
   other pages, or `.nt-result` alone when the page already explains the project.
@@ -84,13 +85,12 @@ Start with the [homepage example](../examples/home.html).
 
 ## Markdown in documents
 
-| To get              | Write                                                                                         |
-| ------------------- | --------------------------------------------------------------------------------------------- |
-| Pink title emphasis | One `*word*` in the H1. H2s and bullet markers are already pink. Leave H2s unstyled.          |
-| Introduction        | A paragraph immediately after the H1.                                                         |
-| Stat cards          | Two to six bullets, each starting with a bold figure followed by a backslash (`**figure**\`). |
-| Attribution         | An italic last line inside a quote.                                                           |
-| Caption             | An italic line below an image in its own paragraph.                                           |
+| To get       | Write                                                                                         |
+| ------------ | --------------------------------------------------------------------------------------------- |
+| Introduction | A paragraph immediately after the H1.                                                         |
+| Stat cards   | Two to six bullets, each starting with a bold figure followed by a backslash (`**figure**\`). |
+| Attribution  | An italic last line inside a quote.                                                           |
+| Caption      | An italic line below an image in its own paragraph.                                           |
 
 ## When fonts can't load
 

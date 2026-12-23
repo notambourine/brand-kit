@@ -105,12 +105,22 @@ function footer(logo) {
   </footer>`;
 }
 
+function commitsAWeek(month) {
+  const days = board.heatmap.counts.filter((_, i) =>
+    new Date((board.heatmap.startDay + i) * 864e5)
+      .toISOString()
+      .startsWith(month),
+  );
+  return Math.round((days.reduce((a, b) => a + b, 0) / days.length) * 7);
+}
+
 function home(header, foot) {
+  const [april, november] = ["2026-04", "2026-11"].map(commitsAWeek);
   const activity = `<section class="nt-band theme-light"><div class="nt-wrap">
     <h2>We shipped on ${board.shipped.d30.days} of the past 30 days</h2>
     <div class="nt-figures">
-      <div><b>${number(board.counts.merged.d7)}</b>pull requests merged in 7 days</div>
-      <div><b>${number(board.counts.deploy.d30)}</b>production deploys in 30 days</div>
+      <div><b>${april}</b>commits a week in April</div>
+      <div><b>${november}</b>commits a week in November</div>
     </div>
     ${heatmap()}
     <p class="nt-source">Commits a day over the past year. ${snapshot}</p>
