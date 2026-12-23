@@ -44,15 +44,18 @@ Put dates, sources and sample size alongside the introduction.
 
 ## _link_ each finding to its evidence
 
-1. the main content on mobile product pages appears 3.4 seconds sooner [Slide 4](#4)
-2. the cart is still the slowest page, and third-party scripts take 2.4 seconds [Slide 13](#13)
-3. in November we'll work on the cart [Slide 24](#24)
+1. **3.4 s**
+   sooner to see the main content on mobile product pages [Slide 4](#4)
+2. **6.2 s**
+   for the cart, still the slowest page [Slide 13](#13)
+3. **2.4 s**
+   of that is third-party scripts, where we'll start [Slide 23](#23)
 
 ---
 
-<!-- _class: stats opener -->
+<!-- _class: stats -->
 
-<p class="eyebrow">Opener / class stats opener</p>
+<p class="eyebrow">Opener / class stats</p>
 
 ## open with _what changed_
 
@@ -247,9 +250,9 @@ The cart's main content appears in 6.2 s on mobile, down from 9.2 s. It is still
 
 ---
 
-<!-- _class: lead poster pink mark -->
+<!-- _class: pink -->
 
-<p class="eyebrow">Ground and scale / class lead poster pink mark</p>
+<p class="eyebrow">Full color / class pink</p>
 
 # a year, _wrapped_
 
@@ -257,9 +260,9 @@ The cart's main content appears in 6.2 s on mobile, down from 9.2 s. It is still
 
 ---
 
-<!-- _class: stats poster mint mark -->
+<!-- _class: stats mint -->
 
-<p class="eyebrow">Poster figures / class stats poster mint mark</p>
+<p class="eyebrow">Full color / class stats mint</p>
 
 ## the pages got _lighter_
 
@@ -267,14 +270,6 @@ The cart's main content appears in 6.2 s on mobile, down from 9.2 s. It is still
   less data downloaded
 - **10**
   of 12 audited pages got faster
-
----
-
-<!-- _class: quote poster dusk -->
-
-> Product pages feel quick now. The cart is the one we still hear about.
->
-> _Head of ecommerce_
 
 ---
 
@@ -347,10 +342,8 @@ _The same check, as the reviewer sees it._
 
 ---
 
-<p class="eyebrow">Close / no class</p>
+<!-- _class: close -->
 
 ## explain _where to start_ and why
 
-1. The cart is the slowest page we tested, and it comes just before customers pay.
-2. We have room for three or four changes in the November release.
-3. We'll choose them together, starting with third-party scripts.
+The cart is the slowest page we tested, and it comes just before customers pay. We have room for three or four changes in the November release.

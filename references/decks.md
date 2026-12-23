@@ -48,36 +48,40 @@ HTML and CSS. Take every color and font from a token (`var(--accent)`,
 corrections and the slide works on any ground. Leave the lockup, footer and page
 number in place. Most of the sample deck is built this way.
 
-Vary the pace. A run of slides with the same headline and cards reads as a form,
-however good each one is.
+Let the content vary the pace: a figure, then a chart, then a table, then a
+screenshot. The background stays put.
 
-### Give it color and scale
+### Keep the background steady
 
-These classes combine with each other and with any shape:
+Slides are paper, so a change of background means something. The first and last
+are always black, with the tambourine and its light: `lead` opens, `close` ends,
+and `divider` marks the appendix. Nobody picks a color for those.
 
-| Class    | What it does                                                                              |
-| -------- | ----------------------------------------------------------------------------------------- |
-| none     | Near-black with a soft pink and mint glow. The working ground, best for data.             |
-| `dusk`   | A deep rose gradient with light text. Covers and breaks get it by default.                |
-| `pink`   | A full pink gradient. All text, cards and marks turn ink, and so does the lockup.         |
-| `mint`   | The same in mint.                                                                         |
-| `mark`   | The tambourine, faint and cropped, off the top right corner.                              |
-| `poster` | Type large enough to be the artwork, set from the lower left: a headline, stats, a quote. |
+| Class  | What it does                                                             |
+| ------ | ------------------------------------------------------------------------ |
+| none   | Paper. Anything a reader has to read: tables, charts, methods.           |
+| `pink` | Fills the slide. The thing to act on.                                    |
+| `mint` | Fills the slide. A result that went well.                                |
+| `dark` | Near-black for a whole deck shown in a dark room. Set it on every slide. |
 
-Use full color where the deck turns or lands: a cover, the one figure to
-remember, the close. A client report usually needs one or two such slides; a
-recap or an award can run on them. In a report, mint suits a result that went
-well and pink the thing to act on. Keep dense tables and line charts on the dark
-ground, where the accent can still pick out a series.
+Fill a slide with color only when a single number or sentence is the point, on
+about one slide in four, and never for a table, a chart or a method. A deck
+presented live, such as a recap or an award, can also use color to open each
+section.
+
+On paper, pink marks the one figure, row or line that matters, and everything
+else stays grey. Sentences are Hanken Grotesk. Figures, axis labels and sources
+are JetBrains Mono.
 
 ## Write slides for the room
 
-- Headlines are lowercase, with emphasis on the phrase that matters most. A
-  plain label is fine over a table.
+- Headlines are lowercase and state the point. Tint a figure in one with `<b>`
+  when the slide turns on it; most need nothing.
 - Put the metric, unit, period and source in the sublabel so the headline reads
   naturally. Charts carry no axis titles, so the reader needs it there.
-- Write both labels in sentence case with `.eyebrow`. The theme capitalizes the
-  first in pink and sets the second above the footer as a muted source note.
+- Put the source in a last `<p class="eyebrow">`, which the theme sets above the
+  footer. A label above the headline is optional, and most slides are better
+  without one.
 - Name a test by the kind of change, "headline and copy", never the change
   itself.
 - Use charts for data. A system is easier to explain in a short paragraph or a
@@ -125,27 +129,27 @@ naming the client and the deck's subject. The examples are white-labelled; a
 client's deck names the client and the tools they run on. Separate slides with
 `---`. Select a shape with `<!-- _class: name -->`.
 
-| Shape   | Class     | Use it when                                                | Source                                                                                                                                              |
-| ------- | --------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Cover   | `lead`    | The deck opens.                                            | Eyebrow, H1, one-line purpose, date sublabel.                                                                                                       |
-| Stage   | `stage`   | The reader needs to know what was measured.                | H2, one or two paragraphs, then bullets of `**Label**` and its value on the next line: prepared by, period, source, anchors.                        |
-| Summary | `summary` | The deck has several findings.                             | An ordered list of two to four findings, each ending in a link to its section: `[Slide 6](#6)`.                                                     |
-| Opener  | `opener`  | A section starts.                                          | Add it to `stats`: the finding as H2, one sentence on what was compared, then the figures. Alone, it marks a section's first slide.                 |
-| Break   | `divider` | The appendix begins.                                       | Numbered eyebrow and an H1 naming the section.                                                                                                      |
-| Point   | none      | One finding needs a sentence or a short list.              | Eyebrow, H2, at most two sentences or five bullets.                                                                                                 |
-| Stats   | `stats`   | Two to six figures are the finding.                        | Bullets, each `**figure**` then the label. Five or six wrap to two rows of three.                                                                   |
-| List    | `split`   | Five or six short items would overflow one column.         | Short bullets; the theme sets them in two columns.                                                                                                  |
-| Table   | none      | Up to five rows compare on two or three measures.          | A table, sourced in a sublabel.                                                                                                                     |
-| Data    | `dense`   | The reader needs every row, up to twelve.                  | A table of at most five columns under a one-line H2. Every cell stays on one line; a long first cell ends in an ellipsis.                           |
-| Cohort  | `cohort`  | Groups are followed over time: retention, repeat purchase. | A table of cohorts by period, at most seven rows under a one-line H2. Percent cells tint by value; write a period that has not happened yet as `-`. |
-| Bars    | `bars`    | One measure ranks categories.                              | A table of at most eight rows whose last column is the measure, left-aligned. Order rows from the largest.                                          |
-| Line    | `line`    | A trend runs over several series or more than six points.  | A table: the first column is the x axis and each later column a series, at most four. A bold header picks the accent series.                        |
-| Quote   | `quote`   | The client's own words make the point.                     | One blockquote; an italic last line is the attribution.                                                                                             |
-| Visual  | none      | An image supports a point without being the point.         | `![bg right:40% contain](path)` beside an eyebrow and H2.                                                                                           |
-| Figure  | none      | A small image needs a caption.                             | An image alone in its paragraph; an italic line captions.                                                                                           |
-| Shot    | `shot`    | One screenshot is the evidence.                            | One screenshot alone in its paragraph, scaled to fill the slide uncropped; an italic line captions.                                                 |
-| Compare | `compare` | Two screenshots differ in a way worth seeing.              | Two bullets, each an image then its label on the next line.                                                                                         |
-| Close   | none      | The deck ends on an agreed next step.                      | The direction, broad to narrow: the focus and its evidence, the size of the effort, how the work gets chosen.                                       |
+| Shape     | Class     | Use it when                                                | Source                                                                                                                                              |
+| --------- | --------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cover     | `lead`    | The deck opens.                                            | H1, then one line with the subject and date.                                                                                                        |
+| Stage     | `stage`   | The reader needs to know what was measured.                | H2, one or two paragraphs, then bullets of `**Label**` and its value on the next line: prepared by, period, source, anchors.                        |
+| Summary   | `summary` | The deck has several findings.                             | An ordered list of two to four findings, each led by a bold figure and ending in a link to its slide: `[Slide 6](#6)`.                              |
+| Break     | `divider` | The appendix begins.                                       | An H1 naming the section.                                                                                                                           |
+| Point     | none      | One finding needs a sentence or a short list.              | Eyebrow, H2, at most two sentences or five bullets.                                                                                                 |
+| Stats     | `stats`   | Two to six figures are the finding.                        | Bullets, each `**figure**` then the label. Five or six wrap to two rows of three.                                                                   |
+| List      | `split`   | Five or six short items would overflow one column.         | Short bullets; the theme sets them in two columns.                                                                                                  |
+| Table     | none      | Up to five rows compare on two or three measures.          | A table, sourced in a sublabel.                                                                                                                     |
+| Data      | `dense`   | The reader needs every row, up to twelve.                  | A table of at most five columns under a one-line H2. Every cell stays on one line; a long first cell ends in an ellipsis.                           |
+| Cohort    | `cohort`  | Groups are followed over time: retention, repeat purchase. | A table of cohorts by period, at most seven rows under a one-line H2. Percent cells tint by value; write a period that has not happened yet as `-`. |
+| Bars      | `bars`    | One measure ranks categories.                              | A table of at most eight rows whose last column is the measure, left-aligned. Order rows from the largest; the first takes the pink.                |
+| Line      | `line`    | A trend runs over several series or more than six points.  | A table: the first column is the x axis and each later column a series, at most four. A bold header picks the accent series.                        |
+| Quote     | `quote`   | The client's own words make the point.                     | One blockquote; an italic last line is the attribution.                                                                                             |
+| Visual    | none      | An image supports a point without being the point.         | `![bg right:40% contain](path)` beside an eyebrow and H2.                                                                                           |
+| Figure    | none      | A small image needs a caption.                             | An image alone in its paragraph; an italic line captions.                                                                                           |
+| Shot      | `shot`    | One screenshot is the evidence.                            | One screenshot alone in its paragraph, scaled to fill the slide uncropped; an italic line captions.                                                 |
+| Compare   | `compare` | Two screenshots differ in a way worth seeing.              | Two bullets, each an image then its label on the next line.                                                                                         |
+| Statement | none      | A paragraph is the whole slide, such as the method.        | `<p class="say">` with the facts in `<b>`.                                                                                                          |
+| Close     | `close`   | The deck ends on an agreed next step.                      | H2 with the direction, then why, how much fits and how the work gets chosen.                                                                        |
 
 In any table, a `---:` column right-aligns its figures, and a long first cell
 wraps unless the slide is `dense`. Two sets of inline marks work in a cell or a
@@ -170,10 +174,6 @@ Never hard-code a brand color or font, and never restyle the whole deck with an
 unscoped `<style>`: both miss later brand corrections. When the same composed
 layout turns up in a second deck, propose it as a shape here.
 
-For print, set `class: theme-light` in the front matter, which also drops the
-gradients. A `_class` directive replaces the global class, so write
-`_class: lead theme-light` on that deck's cover.
-
 Keep the running lockup and footer so an exported PDF identifies itself. A
 full-bleed `![bg]` slide hides both. Never retype the brand name in display
 type.
@@ -187,8 +187,9 @@ export.
 - **The look.** Render every slide to an image (`--images png` in place of
   `--pdf`) and look at each one, then at the deck as a run. Fix anything
   clipped, colliding, off the margins or too small to read across a room, any
-  slide whose point isn't the first thing you see, and any stretch that looks
-  the same. Render again after fixing.
+  slide whose point isn't the first thing you see. Then put them all on one
+  sheet and look at the run: fix a background that changes without a reason and
+  any stretch that looks the same. Render again after fixing.
 - **Labels.** Before building, list every label coined during analysis or in
   chat. None may appear on a slide. Use the client's term or plain words.
 - **Numbers.** On every draft, sum each table, recompute each ratio, compare
