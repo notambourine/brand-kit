@@ -46,7 +46,7 @@ To compose, put a `<style scoped>` on the slide and write any layout you like in
 HTML and CSS. Take every color and font from a token (`var(--accent)`,
 `var(--bg-raised)`, `var(--font-display)`), so the deck still picks up brand
 corrections and the slide works on any ground. Leave the lockup, footer and page
-number in place. The sample deck's release and cart slides are built this way.
+number in place. Most of the sample deck is built this way.
 
 Vary the pace. A run of slides with the same headline and cards reads as a form,
 however good each one is.

@@ -351,6 +351,8 @@ section.summary ol li {
   line-height: 1.25;
   color: var(--fg1, #F5F5F7);
 }
+/* Three cards make one full row, so none is left alone on a second. */
+section.summary ol:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); grid-auto-rows: minmax(270px, auto); }
 section.summary ol li::before {
   content: counter(nt-summary, decimal-leading-zero);
   font-family: var(--font-accent, ui-monospace, monospace);
@@ -383,6 +385,7 @@ section.stage > p:not(.eyebrow) { margin-bottom: 0.7em; }
 section.stage > ul {
   grid-column: 2;
   grid-row: 1 / span 8;
+  align-self: start;
   list-style: none;
   margin: 0;
   padding: 0.9em 1em;
@@ -649,4 +652,5 @@ section.poster.stats ul { display: flex; gap: 2.6em; margin-top: 0.6em; }
 section.poster.stats li { max-width: 14em; padding: 0; background: none; border: 0; font-size: 0.9em; }
 section.poster.stats li > strong:first-child { font-size: 5.4em; font-weight: var(--fw-black, 800); line-height: 1; letter-spacing: -0.045em; margin-bottom: 0.05em; }
 section.poster.quote blockquote { font-size: 2.6em; font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; }
+section.poster.lead { padding-bottom: 56px; } /* a cover has no footer to clear */
 section.poster.lead::before { left: 56px; transform: none; background-position: left center; }
