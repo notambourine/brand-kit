@@ -23,7 +23,7 @@ section {
   width: 960px;
   height: 540px;
   padding: 56px 56px 72px;
-  background: var(--bg, #0B0B0C);
+  background: var(--ground);
   color: var(--fg2, #C9C9CE);
   font-family: var(--font-body, ui-monospace, 'SF Mono', Monaco, monospace);
   font-size: 18px;
@@ -34,6 +34,78 @@ section {
   justify-content: flex-start;
   gap: 0.6em;
 }
+
+/* ---------------------------------------------------------
+   Grounds. `--ground` paints the slide and is made only of brand colors, so a
+   palette change reaches it. A ground remaps the tokens rather than each rule,
+   so text, cards, marks and the lockup all follow it, and so does anything a
+   slide's own scoped style builds from those tokens. Each one combines with
+   any shape.
+   --------------------------------------------------------- */
+section {
+  --ground:
+    radial-gradient(85% 110% at 100% 0%, color-mix(in srgb, var(--nt-pink, #E75A7C) 22%, transparent), color-mix(in srgb, var(--nt-pink, #E75A7C) 7%, transparent) 45%, transparent),
+    radial-gradient(60% 80% at 0% 100%, color-mix(in srgb, var(--nt-mint, #58C9B9) 9%, transparent), transparent),
+    var(--bg, #0B0B0C);
+}
+/* Translucent, so a card picks up the glow it sits on. */
+section:not(.theme-light) {
+  --bg-card: color-mix(in srgb, var(--fg1, #F5F5F7) 6%, transparent);
+  --bg-raised: color-mix(in srgb, var(--fg1, #F5F5F7) 11%, transparent);
+  --line: color-mix(in srgb, var(--fg1, #F5F5F7) 15%, transparent);
+  --fg3: color-mix(in srgb, var(--fg1, #F5F5F7) 64%, transparent);
+}
+/* Print: flat, so a page of paper does not take a wash of ink. */
+section.theme-light { --ground: var(--bg, #F3EFF1); }
+
+/* `dusk` is the deep one, and what a cover or a section break gets unasked. */
+section:is(.dusk, .lead, .divider):not(.theme-light, .pink, .mint) {
+  --ground:
+    radial-gradient(100% 130% at 100% 0%, var(--nt-pink-deep, #A83758), color-mix(in srgb, var(--nt-pink-deep, #A83758) 45%, transparent) 38%, color-mix(in srgb, var(--nt-pink-deep, #A83758) 12%, transparent) 72%, transparent),
+    radial-gradient(70% 80% at 0% 100%, color-mix(in srgb, var(--nt-pink-deep, #A83758) 38%, transparent), color-mix(in srgb, var(--nt-pink-deep, #A83758) 12%, transparent) 50%, transparent),
+    color-mix(in srgb, var(--nt-pink-deep, #A83758) 12%, var(--bg, #0B0B0C));
+  --accent-text: var(--accent-fg, #F5A6BB);
+}
+
+/* Ink on full color. The gradient only runs lighter than the brand color or a
+   touch deeper, because ink has to stay readable at both ends. */
+section:is(.pink, .mint) {
+  --nt-lockup-url: var(--nt-lockup-ink-url);
+  --nt-mark-faint-url: var(--nt-mark-faint-ink-url);
+  --fg1: var(--fg-on-pink, #000000);
+  --fg2: var(--fg-on-pink, #000000);
+  --fg3: var(--fg-on-pink, #000000);
+  --fg-disabled: var(--fg-on-pink, #000000);
+  --accent: var(--fg-on-pink, #000000);
+  --accent-text: var(--fg-on-pink, #000000);
+  --support-fg: var(--fg-on-pink, #000000);
+  --danger-fg: var(--fg-on-pink, #000000);
+  --bg-card: color-mix(in srgb, var(--fg-on-pink, #000000) 7%, transparent);
+  --bg-raised: color-mix(in srgb, var(--fg-on-pink, #000000) 13%, transparent);
+  --support-soft: var(--bg-raised);
+  --danger-soft: var(--bg-raised);
+  --line: color-mix(in srgb, var(--fg-on-pink, #000000) 28%, transparent);
+  --line-control: color-mix(in srgb, var(--fg-on-pink, #000000) 60%, transparent);
+  --tint: 8%; /* a chart fill under ink figures, so it stays light */
+}
+section.pink {
+  --bg: var(--nt-pink, #E75A7C);
+  --ground:
+    radial-gradient(90% 120% at 0% 0%, color-mix(in srgb, var(--nt-pink-soft, #FBE3EA) 62%, var(--bg)), transparent),
+    radial-gradient(80% 110% at 100% 100%, color-mix(in srgb, var(--nt-pink-deep, #A83758) 30%, var(--bg)), transparent),
+    var(--bg);
+}
+section.mint {
+  --bg: var(--nt-mint, #58C9B9);
+  --ground:
+    radial-gradient(90% 120% at 0% 0%, color-mix(in srgb, var(--nt-mint-soft, #DCF3EF) 72%, var(--bg)), transparent),
+    radial-gradient(80% 110% at 100% 100%, color-mix(in srgb, var(--nt-mint-deep, #1B6F62) 38%, var(--bg)), transparent),
+    var(--bg);
+}
+section:is(.pink, .mint)::before { opacity: 1; }
+
+/* `<!-- _class: mark -->` runs the tambourine off the top right corner. */
+section.mark { background: var(--nt-mark-faint-url, none) right -230px top -210px / 520px no-repeat, var(--ground); }
 
 /* `<!-- _class: lead -->` centers a title slide. The directive vocabulary is
    why this engine beats a dumb split on `---`. */
@@ -173,8 +245,8 @@ section hr { border: 0; border-top: 1px solid var(--line, #2A2A2E); width: 100%;
 /* ---------------------------------------------------------
    Slide variants. `lead` is the cover and there is one of
    those, so every other shape a deck needs is its own class.
-   Without them an author reaches for inline CSS, which is how
-   a deck ends up carrying brand values nothing can correct.
+   They are shortcuts, not the limit: a slide none of them fits
+   composes its own layout in a `<style scoped>` off the tokens.
    --------------------------------------------------------- */
 
 /* `<!-- _class: divider -->` - a turn in the story. One line, centered, pink.
@@ -204,41 +276,6 @@ section.quote blockquote > p:last-child:not(:first-child):has(> em:only-child) {
   font-family: var(--font-accent, ui-monospace, monospace);
   font-size: 0.45em;
   color: var(--fg3, #8A8A92);
-}
-
-/* `<!-- _class: loud -->` - a celebration slide: type at poster size over a cropped
-   mark. Add `pink` or `mint` for a full-color ground, and `lead`, `stats`, or
-   `quote` for the shape. A ground remaps the tokens rather than each rule, so
-   everything on the slide turns ink with it, the lockup included. */
-section.loud {
-  --loud-mark: var(--nt-mark-url, none);
-  justify-content: center;
-  background:
-    linear-gradient(color-mix(in srgb, var(--bg, #0B0B0C) 85%, transparent) 0 0),
-    var(--loud-mark) right -130px top -100px / 470px no-repeat,
-    var(--bg, #0B0B0C);
-}
-section.loud:is(.pink, .mint) {
-  --loud-mark: var(--nt-mark-ink-url, none);
-  --nt-lockup-url: var(--nt-lockup-ink-url);
-  --fg1: var(--fg-on-pink, #000000);
-  --fg2: var(--fg-on-pink, #000000);
-  --fg3: var(--fg-on-pink, #000000);
-  --accent: var(--fg-on-pink, #000000);
-  --accent-text: var(--fg-on-pink, #000000);
-}
-section.loud.pink { --bg: var(--nt-pink, #E75A7C); }
-section.loud.mint { --bg: var(--nt-mint, #58C9B9); }
-section.loud:is(.pink, .mint)::before { opacity: 1; }
-section.loud :is(h1, h2) { font-size: 3.6em; line-height: 1; letter-spacing: -0.035em; }
-section.loud.lead h1 { font-size: 5em; }
-section.loud .eyebrow { font-size: 0.9em; }
-/* Out of flow, so a source note cannot pull the centered content off center. */
-section.loud:not(.lead) > p.eyebrow ~ p.eyebrow {
-  position: absolute;
-  left: 56px;
-  bottom: 64px;
-  font-size: 0.7em;
 }
 
 /* `<!-- _class: split -->` - the list runs in two columns, so a slide can carry
@@ -287,14 +324,6 @@ section.stats li > strong:first-child {
 }
 /* Marp renders a newline as `<br>`; after a block-level number it is a blank line. */
 section.stats li > strong:first-child + br { display: none; }
-
-/* On a loud slide the figures are the artwork, so they lose the cards. */
-section.loud.stats ul { display: flex; gap: 2.6em; margin-top: 0.7em; }
-section.loud.stats li { max-width: 14em; padding: 0; background: none; border: 0; font-size: 0.9em; }
-section.loud.stats li > strong:first-child { font-size: 4.6em; font-weight: var(--fw-black, 800); line-height: 1; letter-spacing: -0.04em; margin-bottom: 0; }
-section.loud.quote { align-items: flex-start; text-align: left; }
-section.loud.quote blockquote { font-size: 2.3em; font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; }
-section.loud.quote blockquote > p:last-child:not(:first-child):has(> em:only-child) { font-weight: 400; letter-spacing: 0; }
 
 /* `<!-- _class: summary -->` - the takeaways as numbered cards, two across.
    A link ending an item is its slide reference, pinned to the card's foot. */
@@ -385,9 +414,8 @@ section p:has(> img:only-child) + p:has(> em:only-child) {
 }
 
 /* ---------------------------------------------------------
-   Data shapes, for a deck a program writes. Everything here is
-   reachable from Markdown plus a `_class`, because generated
-   slides cannot carry a `<style>` any more than authored ones.
+   Data shapes, for a deck a program writes: everything here is
+   reachable from Markdown plus a `_class`.
    --------------------------------------------------------- */
 
 /* A `---:` column arrives as an inline `text-align`, which already beats the
@@ -461,7 +489,7 @@ section.cohort table { table-layout: fixed; border-collapse: separate; border-sp
 section.cohort :is(th, td) { border: 0; padding: 0.5em 0.7em; white-space: nowrap; font-variant-numeric: tabular-nums; }
 section.cohort th { font-weight: 400; color: var(--fg3, #8A8A92); }
 section.cohort td[style*="--v"] {
-  background: color-mix(in srgb, var(--accent, #E75A7C) calc(8% + var(--v) * 52%), transparent);
+  background: color-mix(in srgb, var(--accent, #E75A7C) calc(8% + var(--v) * var(--tint, 52%)), transparent);
   color: var(--fg1, #F5F5F7);
   border-radius: var(--r-xs, 6px);
 }
@@ -471,7 +499,7 @@ section.cohort td.na { color: var(--fg-disabled, #6B6B73); }
    the bar's start so the two read as one mark; keep that column left-aligned. */
 section.bars :is(th, td):last-child { width: 56%; }
 section.bars td[style*="--v"] {
-  background: linear-gradient(color-mix(in srgb, var(--accent, #E75A7C) 38%, transparent) 0 0) left center / calc(var(--v) * 100%) 62% no-repeat;
+  background: linear-gradient(color-mix(in srgb, var(--accent, #E75A7C) var(--tint, 38%), transparent) 0 0) left center / calc(var(--v) * 100%) 62% no-repeat;
   color: var(--fg1, #F5F5F7);
   font-variant-numeric: tabular-nums;
 }
@@ -609,3 +637,14 @@ section > footer { bottom: 28px; left: 168px; right: 100px; }
 /* The cover carries no running furniture: its lockup moves to the top, so a
    footer there would sit beside nothing. */
 section.lead > header, section.lead > footer { display: none; }
+
+/* `<!-- _class: poster -->` sets the headline, or the figures on `stats`, large
+   enough to be the artwork. It reads from the lower left, clear of the mark. */
+section.poster { justify-content: flex-end; align-items: flex-start; text-align: left; padding-bottom: 100px; }
+section.poster :is(h1, h2) { font-size: 5.6em; font-weight: var(--fw-black, 800); line-height: 0.95; letter-spacing: -0.045em; }
+section.poster.stats h2 { font-size: 2.4em; line-height: 1.05; }
+section.poster.stats ul { display: flex; gap: 2.6em; margin-top: 0.6em; }
+section.poster.stats li { max-width: 14em; padding: 0; background: none; border: 0; font-size: 0.9em; }
+section.poster.stats li > strong:first-child { font-size: 5.4em; font-weight: var(--fw-black, 800); line-height: 1; letter-spacing: -0.045em; margin-bottom: 0.05em; }
+section.poster.quote blockquote { font-size: 2.6em; font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; }
+section.poster.lead::before { left: 56px; transform: none; background-position: left center; }

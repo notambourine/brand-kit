@@ -34,6 +34,41 @@ about the presentation itself.
 If the deck closes on a recommendation, say where to start and why, how much
 work fits and how it will be chosen. Leave individual tasks for the discussion.
 
+## Design each slide around its point
+
+Start from the claim, not the layout. Decide what would make it obvious from the
+back of the room (one huge figure, a bar split to scale, two screenshots, a
+sentence on its own), then build that. The [shapes](#shapes) are shortcuts for
+common cases. Use one when it shows the point best and compose the slide when
+none does.
+
+To compose, put a `<style scoped>` on the slide and write any layout you like in
+HTML and CSS. Take every color and font from a token (`var(--accent)`,
+`var(--bg-raised)`, `var(--font-display)`), so the deck still picks up brand
+corrections and the slide works on any ground. Leave the lockup, footer and page
+number in place. The sample deck's release and cart slides are built this way.
+
+Vary the pace. A run of slides with the same headline and cards reads as a form,
+however good each one is.
+
+### Give it color and scale
+
+These classes combine with each other and with any shape:
+
+| Class    | What it does                                                                              |
+| -------- | ----------------------------------------------------------------------------------------- |
+| none     | Near-black with a soft pink and mint glow. The working ground, best for data.             |
+| `dusk`   | A deep rose gradient with light text. Covers and breaks get it by default.                |
+| `pink`   | A full pink gradient. All text, cards and marks turn ink, and so does the lockup.         |
+| `mint`   | The same in mint.                                                                         |
+| `mark`   | The tambourine, faint and cropped, off the top right corner.                              |
+| `poster` | Type large enough to be the artwork, set from the lower left: a headline, stats, a quote. |
+
+Use full color where the deck turns or lands: a cover, the one figure to
+remember, the close. A client report usually needs one or two such slides; a
+recap or an award can run on them. Keep dense tables and line charts on the dark
+ground, where the accent can still pick out a series.
+
 ## Write slides for the room
 
 - Headlines are lowercase, with emphasis on the phrase that matters most. A
@@ -105,16 +140,11 @@ client's deck names the client and the tools they run on. Separate slides with
 | Bars    | `bars`    | One measure ranks categories.                              | A table of at most eight rows whose last column is the measure, left-aligned. Order rows from the largest.                                          |
 | Line    | `line`    | A trend runs over several series or more than six points.  | A table: the first column is the x axis and each later column a series, at most four. A bold header picks the accent series.                        |
 | Quote   | `quote`   | The client's own words make the point.                     | One blockquote; an italic last line is the attribution.                                                                                             |
-| Loud    | `loud`    | An internal deck celebrates people or a year.              | Add `pink` or `mint` for a full-color ground, and `lead`, `stats` or `quote` for the shape. Keep it to about four words and three figures.          |
 | Visual  | none      | An image supports a point without being the point.         | `![bg right:40% contain](path)` beside an eyebrow and H2.                                                                                           |
 | Figure  | none      | A small image needs a caption.                             | An image alone in its paragraph; an italic line captions.                                                                                           |
 | Shot    | `shot`    | One screenshot is the evidence.                            | One screenshot alone in its paragraph, scaled to fill the slide uncropped; an italic line captions.                                                 |
 | Compare | `compare` | Two screenshots differ in a way worth seeing.              | Two bullets, each an image then its label on the next line.                                                                                         |
 | Close   | none      | The deck ends on an agreed next step.                      | The direction, broad to narrow: the focus and its evidence, the size of the effort, how the work gets chosen.                                       |
-
-`loud` is for internal and celebration decks: a team recap, an award, an
-anniversary. Never use it in a client report, where full color would compete
-with the findings. Alternate pink, mint and dark so no two neighbors match.
 
 In any table, a `---:` column right-aligns its figures, and a long first cell
 wraps unless the slide is `dense`. Two sets of inline marks work in a cell or a
@@ -135,13 +165,13 @@ A short single series reads better as `bars` or a table with change marks.
 Capture a screenshot at the viewport, not the full page: a tall capture scales
 down to a sliver.
 
-Never add a deck-local `<style>` block or hand-picked brand values. A deck that
-overrides the theme misses later brand corrections, so ask for a theme class
-here instead.
+Never hard-code a brand color or font, and never restyle the whole deck with an
+unscoped `<style>`: both miss later brand corrections. When the same composed
+layout turns up in a second deck, propose it as a shape here.
 
-For print, set `class: theme-light` in the front matter. A `_class` directive
-replaces the global class, so write `_class: lead theme-light` on that deck's
-cover.
+For print, set `class: theme-light` in the front matter, which also drops the
+gradients. A `_class` directive replaces the global class, so write
+`_class: lead theme-light` on that deck's cover.
 
 Keep the running lockup and footer so an exported PDF identifies itself. A
 full-bleed `![bg]` slide hides both. Never retype the brand name in display
@@ -153,6 +183,11 @@ Never export a deck, or overwrite a shared PDF, until these checks have run on
 that draft. Only the principal can waive one, and they have to do it before the
 export.
 
+- **The look.** Render every slide to an image (`--images png` in place of
+  `--pdf`) and look at each one, then at the deck as a run. Fix anything
+  clipped, colliding, off the margins or too small to read across a room, any
+  slide whose point isn't the first thing you see, and any stretch that looks
+  the same. Render again after fixing.
 - **Labels.** Before building, list every label coined during analysis or in
   chat. None may appear on a slide. Use the client's term or plain words.
 - **Numbers.** On every draft, sum each table, recompute each ratio, compare

@@ -14,9 +14,9 @@ links and headline emphasis. That is why a screen gets one pink button. Mint
 covers supporting icons, structure and status. `--danger` is for errors only,
 always with text and an icon so the message doesn't depend on color.
 
-The one exception is a `loud` slide, where pink or mint fills the ground and all
-type and artwork turn ink. It belongs to [celebration decks](decks.md#shapes),
-never to a page, a product or a client report.
+Slides are the exception: a [deck ground](decks.md#give-it-color-and-scale) can
+fill the slide with pink or mint, and all type and artwork on it turn ink. Pages
+and products keep the single accent.
 
 Links in prose need an underline, because pink and body grey have similar
 luminance. Show selection by inverting to `--fg1`: pressed chips, checked boxes
@@ -36,8 +36,9 @@ to action, chat bubbles and cookie banners.
 ## Artwork and type
 
 - Artwork is flat, geometric and two-color. Ask for real assets if you need
-  them. Avoid stock photos, generated images and hand-drawn textures. The only
-  gradient allowed is a single radial halo behind a hero lockup.
+  them. Avoid stock photos, generated images and hand-drawn textures. On a page
+  the only gradient is a single radial halo behind a hero lockup; slides take
+  theirs from the deck grounds.
 - Icons are Lucide SVGs with rounded caps and a 1.75px stroke: 20px in
   navigation and buttons, 24px in features, 16px in inputs. Keep emoji and icon
   fonts out of the interface.

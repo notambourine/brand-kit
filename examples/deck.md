@@ -5,7 +5,7 @@ paginate: true
 footer: Ecommerce retailer / Site speed review
 ---
 
-<!-- _class: lead -->
+<!-- _class: lead mark -->
 
 <p class="eyebrow">Site speed review</p>
 
@@ -50,22 +50,31 @@ We also followed first-time buyers by the month of their first order, to see whe
 
 ---
 
-<!-- _class: stats opener -->
+<!-- _class: opener -->
+
+<style scoped>
+.now { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 44px; }
+.big { font-family: var(--font-display); font-weight: 800; font-size: 168px; line-height: 0.9; letter-spacing: -0.06em; color: var(--fg1); }
+.big small { font-size: 0.32em; color: var(--fg3); }
+.bar { box-sizing: border-box; padding: 9px 14px; margin-bottom: 8px; font-weight: 600; border-radius: var(--r-xs); background: var(--bg-raised); color: var(--fg1); }
+.bar.after { width: 59.5%; background: var(--accent); color: var(--fg-on-pink); }
+.now p { margin-top: 18px; font-size: 16px; }
+</style>
 
 <p class="eyebrow">01 / The release</p>
 
-## shoppers see the main content _3.4 seconds sooner_ on phones
+## shoppers see the main content _sooner_ on phones
 
-Across the pages we tested, phones downloaded less than a quarter as much data.
+<div class="now">
+<div class="big">3.4<small> s</small></div>
+<div>
+<div class="bar">8.4 s before</div>
+<div class="bar after">5.0 s after</div>
+<p>10 of 12 audited pages got faster. Across all 12, phones downloaded 77% less data: 48 MB, down from 206 MB.</p>
+</div>
+</div>
 
-- **5.0 s**
-  until the main content appears on mobile product pages, down from 8.4 s
-- **77%**
-  less data downloaded, a combined 206 MB to 48 MB across audited pages
-- **10**
-  of 12 audited pages got faster
-
-<p class="eyebrow">Lighthouse mobile, before and after 30 September 2026</p>
+<p class="eyebrow">Main content on mobile product pages, Lighthouse, before and after 30 September 2026</p>
 
 ---
 
@@ -126,26 +135,31 @@ Across the pages we tested, phones downloaded less than a quarter as much data.
 
 ---
 
-<!-- _class: bars -->
+<style scoped>
+.strip { display: flex; gap: 3px; height: 220px; margin-top: 20px; }
+.strip div { flex: var(--s) 0 0; min-width: 0; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; background: var(--bg-raised); font-size: 14px; line-height: 1.35; }
+.strip b { white-space: nowrap; font-family: var(--font-display); font-size: 30px; line-height: 1; color: var(--fg1); }
+.strip .most { background: var(--accent); color: var(--fg-on-pink); }
+.strip .most b { font-size: 72px; letter-spacing: -0.04em; color: inherit; }
+</style>
 
 <p class="eyebrow">02 / The cart</p>
 
-## _third-party scripts_ take the longest
+## _third-party scripts_ take 2.4 of the cart's 6.2 seconds
 
-| What the cart waits on | Time on mobile |
-| ---------------------- | -------------- |
-| Third-party scripts    | 2.4 s          |
-| Product images         | 1.6 s          |
-| Web fonts              | 0.7 s          |
-| Promo banner           | 0.5 s          |
-| _Everything else_      | 1.0 s          |
-| **Main content**       | 6.2 s          |
+<div class="strip">
+<div class="most" style="--s: 2.4">Third-party scripts <b>2.4 s</b></div>
+<div style="--s: 1.6">Product images <b>1.6 s</b></div>
+<div style="--s: 0.7">Web fonts <b>0.7 s</b></div>
+<div style="--s: 0.5">Promo <b>0.5 s</b></div>
+<div style="--s: 1">Everything else <b>1.0 s</b></div>
+</div>
 
 <p class="eyebrow">Time until the mobile cart's main content appears, median of five runs</p>
 
 ---
 
-<!-- _class: opener -->
+<!-- _class: pink -->
 
 <p class="eyebrow">03 / November</p>
 

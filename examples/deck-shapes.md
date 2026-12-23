@@ -46,7 +46,7 @@ Put dates, sources and sample size alongside the introduction.
 
 1. the main content on mobile product pages appears 3.4 seconds sooner [Slide 4](#4)
 2. the cart is still the slowest page, and third-party scripts take 2.4 seconds [Slide 13](#13)
-3. in November we'll work on the cart [Slide 20](#20)
+3. in November we'll work on the cart [Slide 24](#24)
 
 ---
 
@@ -247,51 +247,56 @@ The cart's main content appears in 6.2 s on mobile, down from 9.2 s. It is still
 
 ---
 
-<!-- _class: loud lead pink -->
+<!-- _class: lead poster pink mark -->
 
-<p class="eyebrow">Loud cover / class loud lead pink</p>
+<p class="eyebrow">Ground and scale / class lead poster pink mark</p>
 
 # a year, _wrapped_
 
-<p class="eyebrow">Internal and celebration decks only</p>
+<p class="eyebrow">December 2026</p>
 
 ---
 
-<!-- _class: loud stats -->
+<!-- _class: stats poster mint mark -->
 
-<p class="eyebrow">Loud stats / class loud stats</p>
+<p class="eyebrow">Poster figures / class stats poster mint mark</p>
 
 ## the pages got _lighter_
-
-Three figures, set as the artwork.
 
 - **77%**
   less data downloaded
 - **10**
   of 12 audited pages got faster
-- **0**
-  layout shift
-
-<p class="eyebrow">Lighthouse mobile, before and after 30 September 2026</p>
 
 ---
 
-<!-- _class: loud stats mint -->
-
-<p class="eyebrow">Loud mint / class loud stats mint</p>
-
-## one figure, _one_ joke
-
-- **12**
-  pages audited, and we have a favorite
-
----
-
-<!-- _class: loud quote pink -->
+<!-- _class: quote poster dusk -->
 
 > Product pages feel quick now. The cart is the one we still hear about.
 >
 > _Head of ecommerce_
+
+---
+
+<style scoped>
+.gap { display: flex; align-items: flex-end; gap: 3px; height: 230px; margin-top: 16px; }
+.gap div { flex: 1; box-sizing: border-box; padding: 12px 14px; background: var(--bg-raised); font-size: 14px; }
+.gap b { display: block; font-family: var(--font-display); font-size: 34px; line-height: 1.1; color: var(--fg1); }
+.gap .last { background: var(--accent); color: var(--fg-on-pink); }
+.gap .last b { color: inherit; }
+</style>
+
+<p class="eyebrow">Composed / a scoped style built from tokens</p>
+
+## no shape fits, so _draw the point_
+
+<div class="gap">
+<div style="height: 81%"><b>5.0 s</b>Product</div>
+<div style="height: 74%"><b>4.6 s</b>Home</div>
+<div class="last" style="height: 100%"><b>6.2 s</b>Cart</div>
+</div>
+
+<p class="eyebrow">Time until the main content appears on mobile, 13 October 2026</p>
 
 ---
 
