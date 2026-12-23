@@ -66,7 +66,8 @@ These classes combine with each other and with any shape:
 
 Use full color where the deck turns or lands: a cover, the one figure to
 remember, the close. A client report usually needs one or two such slides; a
-recap or an award can run on them. Keep dense tables and line charts on the dark
+recap or an award can run on them. In a report, mint suits a result that went
+well and pink the thing to act on. Keep dense tables and line charts on the dark
 ground, where the accent can still pick out a series.
 
 ## Write slides for the room

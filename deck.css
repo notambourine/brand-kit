@@ -45,7 +45,7 @@ section {
 section {
   --ground:
     radial-gradient(85% 110% at 100% 0%, color-mix(in srgb, var(--nt-pink, #E75A7C) 22%, transparent), color-mix(in srgb, var(--nt-pink, #E75A7C) 7%, transparent) 45%, transparent),
-    radial-gradient(60% 80% at 0% 100%, color-mix(in srgb, var(--nt-mint, #58C9B9) 9%, transparent), transparent),
+    radial-gradient(85% 110% at 0% 100%, color-mix(in srgb, var(--nt-mint, #58C9B9) 26%, transparent), color-mix(in srgb, var(--nt-mint, #58C9B9) 9%, transparent) 45%, transparent),
     var(--bg, #0B0B0C);
 }
 /* Translucent, so a card picks up the glow it sits on. */
@@ -73,20 +73,21 @@ section:is(.dusk, .lead, .divider):not(.theme-light, .pink, .mint) {
 section:is(.pink, .mint) {
   --nt-lockup-url: var(--nt-lockup-ink-url);
   --nt-mark-faint-url: var(--nt-mark-faint-ink-url);
-  --fg1: var(--fg-on-pink, #000000);
-  --fg2: var(--fg-on-pink, #000000);
-  --fg3: var(--fg-on-pink, #000000);
-  --fg-disabled: var(--fg-on-pink, #000000);
-  --accent: var(--fg-on-pink, #000000);
-  --accent-text: var(--fg-on-pink, #000000);
-  --support-fg: var(--fg-on-pink, #000000);
-  --danger-fg: var(--fg-on-pink, #000000);
-  --bg-card: color-mix(in srgb, var(--fg-on-pink, #000000) 7%, transparent);
-  --bg-raised: color-mix(in srgb, var(--fg-on-pink, #000000) 13%, transparent);
+  --fg1: var(--nt-ink, #000000);
+  --fg2: var(--nt-ink, #000000);
+  --fg3: var(--nt-ink, #000000);
+  --fg-disabled: var(--nt-ink, #000000);
+  --fg-on-pink: var(--bg); /* text on an accent fill, which is ink here */
+  --accent: var(--nt-ink, #000000);
+  --accent-text: var(--nt-ink, #000000);
+  --support-fg: var(--nt-ink, #000000);
+  --danger-fg: var(--nt-ink, #000000);
+  --bg-card: color-mix(in srgb, var(--nt-ink, #000000) 7%, transparent);
+  --bg-raised: color-mix(in srgb, var(--nt-ink, #000000) 13%, transparent);
   --support-soft: var(--bg-raised);
   --danger-soft: var(--bg-raised);
-  --line: color-mix(in srgb, var(--fg-on-pink, #000000) 28%, transparent);
-  --line-control: color-mix(in srgb, var(--fg-on-pink, #000000) 60%, transparent);
+  --line: color-mix(in srgb, var(--nt-ink, #000000) 28%, transparent);
+  --line-control: color-mix(in srgb, var(--nt-ink, #000000) 60%, transparent);
   --tint: 8%; /* a chart fill under ink figures, so it stays light */
 }
 section.pink {

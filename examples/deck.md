@@ -50,7 +50,7 @@ We also followed first-time buyers by the month of their first order, to see whe
 
 ---
 
-<!-- _class: opener -->
+<!-- _class: mint -->
 
 <style scoped>
 .now { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 44px; }
