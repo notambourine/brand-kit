@@ -136,11 +136,10 @@ function home(header, foot) {
 function shipping(contact) {
   return `<main class="site-board">
     <header class="nt-board-intro">
-    <p class="eyebrow">Shipping board</p>
-    <h1>How often we ship</h1>
-    <p>In the 30 days ending ${date}, we shipped on ${board.shipped.d30.days} days. The median time from opening a pull request to merging it was ${(board.mergeWait.d30 / 3600).toFixed(1)} h.</p>
-    <p>${snapshot}</p></header>
-    <h2>Commits per day, past year</h2>${heatmap()}
+    <h1>We like launch days. <br>We have a lot of them.</h1>
+    <p>Some are the big one you've been planning for months. Some are a small fix you asked for on Tuesday. In the 30 days ending ${date}, we shipped on ${board.shipped.d30.days} days.</p></header>
+    <h2>A year of work, day by day</h2>${heatmap()}
+    <p class="nt-source">Commits per day, across client work and our own tools. ${snapshot}</p>
     ${shippingTable}
     ${contact}
   </main>`;
