@@ -66,12 +66,16 @@ jobs:
         uses: SocketDev/action@9ba0dc64cc8718a5e775c1cbcad779f4788bf6a6 # v1.4.0
         with:
           mode: firewall-free
+          # Shims would route npm publish through the firewall too, and the versions
+          # published that way carry no provenance. The install below calls sfw itself.
+          shims: "false"
 
       - if: steps.check.outputs.publish == 'true'
         run: sfw npm ci --ignore-scripts
 
       - if: steps.check.outputs.publish == 'true'
-        run: npm publish
+        # Explicit, because npm publishes unsigned when its automatic provenance fails.
+        run: npm publish --provenance
 
       - if: steps.check.outputs.publish == 'true'
         name: Tag and release the published commit
