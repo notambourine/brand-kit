@@ -64,7 +64,6 @@ function footer(logo) {
       Diff: "/diff",
       Format: "/format",
       "Markdown to Slack": "/slack",
-      share: "https://share.notambourine.com/",
       notamb: "https://notamb.notambourine.com/",
       "Shopify CLI condom": "https://shopify-cli-condom.notambourine.com/",
     },
