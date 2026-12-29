@@ -49,12 +49,12 @@
   ],
   "devDependencies": {
     "@marp-team/marpit": "3.2.3",
-    "@storybook/addon-a11y": "11.0.7",
-    "@storybook/addon-docs": "11.0.7",
-    "@storybook/html-vite": "11.0.7",
+    "@storybook/addon-a11y": "11.1.0",
+    "@storybook/addon-docs": "11.1.0",
+    "@storybook/html-vite": "11.1.0",
     "prettier": "3.10.3",
-    "storybook": "11.0.7",
+    "storybook": "11.1.0",
     "style-dictionary": "5.8.1",
-    "vite": "8.4.4"
+    "vite": "8.4.5"
   }
 }
