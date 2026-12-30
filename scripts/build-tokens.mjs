@@ -130,7 +130,7 @@ StyleDictionary.registerFormat({
         groups.filter((g) => g !== LIGHT),
         ":root, .theme-dark",
       ),
-      block(dictionary, byPath, [LIGHT], ".theme-light"),
+      block(dictionary, byPath, [LIGHT], ".theme-light, .nt-band--win"),
     ].join("\n");
   },
 });

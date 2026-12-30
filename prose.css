@@ -118,7 +118,7 @@
 
 /* In running text pink is for links alone, and the underline means a link never rests on hue:
    pink against body grey is about 2:1. */
-.nt-prose a {
+.nt-prose a:where(:not(.nt-btn)) {
   color: var(--accent-text);
   text-decoration: underline;
   text-decoration-thickness: 1px;
