@@ -83,8 +83,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
   animation: nt-ring var(--dur-3) var(--ease-spring);
 }
 @keyframes nt-ring { from { outline-offset: 10px; } }
-/* Links have no radius of their own to trace. */
-a:focus-visible { border-radius: var(--r-xs); }
+/* Links have no radius of their own to trace. :where(), so a button or card
+   that is a link keeps the one it has. */
+:where(a:focus-visible) { border-radius: var(--r-xs); }
 
 /* Controls ignore inherited type by default; a button-as-card would set Arial. */
 button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
