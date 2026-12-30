@@ -94,7 +94,7 @@
   transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out),
               border-color var(--dur-2) var(--ease-out), scale var(--dur-3) var(--ease-spring);
 }
-.nt-chip:hover:not(:disabled) { border-color: var(--fg3); color: var(--fg1); }
+.nt-chip:hover:not(:disabled, [aria-pressed="true"]) { border-color: var(--fg3); color: var(--fg1); }
 .nt-chip:active:not(:disabled) { scale: 0.96; }
 .nt-chip[aria-pressed="true"] { background: var(--fg1); color: var(--bg); border-color: var(--fg1); }
 
